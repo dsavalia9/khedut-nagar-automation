@@ -1,15 +1,15 @@
 # ખેડૂતનગર — બજારભાવની ઇમેજ ZIP
 
-ગુજરાતના સત્તાવાર બજારભાવથી ખેડૂતનગરની ગુજરાતી 1080 × 1920 JPEG ઇમેજ બનાવતું **manual-only** ટૂલ. કોઈ Instagram publishing, Meta login, API token, સમયપત્રક અથવા automatic posting નથી.
+ગુજરાતના સત્તાવાર બજારભાવથી ખેડૂતનગરની ગુજરાતી 1080 × 1920 JPEG ઇમેજ બનાવતું ટૂલ. દરરોજ બપોરે 12:00 IST વાગ્યે ZIP તૈયાર કરે છે; Instagram અથવા Meta publishing નથી.
 
 ## ZIP કેવી રીતે મેળવવી?
 
 1. GitHub → Actions → **Khedut Nagar market-price images ZIP**.
-2. **Run workflow** → main branch → Run workflow.
-3. Run સફળ થાય પછી Artifacts હેઠળ **khedut-nagar-stories** ડાઉનલોડ કરો. GitHub ZIPમાં માત્ર JPG ઇમેજ આપશે.
+2. દરરોજ બપોરે 12:00 IST માટે scheduled run છે. જરૂર પડે તો **Run workflow** → main branch → Run workflow.
+3. Run સફળ થાય પછી Artifacts હેઠળ **khedut-nagar-stories-created-YYYY-MM-DD** ડાઉનલોડ કરો. GitHub ZIPમાં માત્ર JPG ઇમેજ આપશે.
 4. સાચી તારીખ અને ભાવ તપાસીને જ્યાં જરૂર હોય ત્યાં જાતે ઉપયોગ કરો.
 
-Workflow માત્ર manual dispatch પર ચાલે છે. ZIP 7 દિવસ સુધી ઉપલબ્ધ રહે છે.
+Workflow દરરોજ બપોરે 12:00 IST (06:30 UTC) અને manual dispatch પર ચાલે છે. GitHub scheduler અથવા સ્રોતમાં વિલંબ થઈ શકે છે. ZIP 7 દિવસ સુધી ઉપલબ્ધ રહે છે. ZIPની તારીખ બનાવ્યાની છે; દરેક ઇમેજ પર મૂળ બજારભાવની તારીખ દર્શાવાય છે.
 
 ## ભાવનો સત્તાવાર સ્રોત
 
