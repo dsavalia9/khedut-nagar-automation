@@ -1,0 +1,1807 @@
+[
+  {
+    "crop": "Groundnut",
+    "name": "મગફળી",
+    "slug": "Groundnut",
+    "rows": [
+      {
+        "market": "Rajkot APMC",
+        "variety": "G20",
+        "arrivals": "220.0",
+        "minimum": "1,210",
+        "maximum": "1,558",
+        "modal": "1,535",
+        "source": [
+          "6050.0",
+          "7790.0",
+          "7675.0"
+        ]
+      },
+      {
+        "market": "Gondal APMC",
+        "variety": "Bold",
+        "arrivals": "170.0",
+        "minimum": "1,001",
+        "maximum": "1,591",
+        "modal": "1,426",
+        "source": [
+          "5005.0",
+          "7955.0",
+          "7130.0"
+        ]
+      },
+      {
+        "market": "The Agricultural Produce Market Committee-Amreli",
+        "variety": "Other",
+        "arrivals": "230.8",
+        "minimum": "1,170",
+        "maximum": "1,600",
+        "modal": "1,495",
+        "source": [
+          "5850.0",
+          "8000.0",
+          "7475.0"
+        ]
+      },
+      {
+        "market": "JASDAN APMC",
+        "variety": "G20",
+        "arrivals": "380.0",
+        "minimum": "1,050",
+        "maximum": "1,535",
+        "modal": "1,350",
+        "source": [
+          "5250.0",
+          "7675.0",
+          "6750.0"
+        ]
+      },
+      {
+        "market": "Jam Jodhpur APMC",
+        "variety": "G20",
+        "arrivals": "210.0",
+        "minimum": "950",
+        "maximum": "1,630",
+        "modal": "1,300",
+        "source": [
+          "4750.0",
+          "8150.0",
+          "6500.0"
+        ]
+      },
+      {
+        "market": "Deesa APMC",
+        "variety": "Other",
+        "arrivals": "147.5",
+        "minimum": "1,211",
+        "maximum": "1,821",
+        "modal": "1,550",
+        "source": [
+          "6055.0",
+          "9105.0",
+          "7750.0"
+        ]
+      }
+    ]
+  },
+  {
+    "crop": "Wheat",
+    "name": "ઘઉં",
+    "slug": "Wheat",
+    "rows": [
+      {
+        "market": "Rajkot APMC",
+        "variety": "Sharbati",
+        "arrivals": "100.0",
+        "minimum": "556",
+        "maximum": "727",
+        "modal": "619",
+        "source": [
+          "2780.0",
+          "3635.0",
+          "3095.0"
+        ]
+      },
+      {
+        "market": "Gondal APMC",
+        "variety": "Sechor No. 1",
+        "arrivals": "67.2",
+        "minimum": "550",
+        "maximum": "708",
+        "modal": "622",
+        "source": [
+          "2750.0",
+          "3540.0",
+          "3110.0"
+        ]
+      },
+      {
+        "market": "The Agricultural Produce Market Committee-Amreli",
+        "variety": "Lokwan",
+        "arrivals": "21.5",
+        "minimum": "550",
+        "maximum": "630",
+        "modal": "605",
+        "source": [
+          "2750.0",
+          "3150.0",
+          "3025.0"
+        ]
+      },
+      {
+        "market": "Sanad APMC",
+        "variety": "Sharbati",
+        "arrivals": "27.0",
+        "minimum": "540",
+        "maximum": "540",
+        "modal": "540",
+        "source": [
+          "2700.0",
+          "2700.0",
+          "2700.0"
+        ]
+      },
+      {
+        "market": "Visavadar APMC",
+        "variety": "Lokwan Gujrat",
+        "arrivals": "21.0",
+        "minimum": "481",
+        "maximum": "601",
+        "modal": "541",
+        "source": [
+          "2405.0",
+          "3005.0",
+          "2705.0"
+        ]
+      },
+      {
+        "market": "Botad APMC",
+        "variety": "Local",
+        "arrivals": "19.900000000000002",
+        "minimum": "530",
+        "maximum": "681",
+        "modal": "610",
+        "source": [
+          "2650.0",
+          "3405.0",
+          "3050.0"
+        ]
+      }
+    ]
+  },
+  {
+    "crop": "Bengal Gram(Gram)(Whole)",
+    "name": "ચણા",
+    "slug": "Chickpea",
+    "rows": [
+      {
+        "market": "Rajkot APMC",
+        "variety": "Desi (Whole)",
+        "arrivals": "50.0",
+        "minimum": "1,200",
+        "maximum": "1,475",
+        "modal": "1,445",
+        "source": [
+          "6000.0",
+          "7375.0",
+          "7225.0"
+        ]
+      },
+      {
+        "market": "Gondal APMC",
+        "variety": "Desi (Whole)",
+        "arrivals": "54.400000000000006",
+        "minimum": "1,051",
+        "maximum": "1,486",
+        "modal": "1,446",
+        "source": [
+          "5255.0",
+          "7430.0",
+          "7230.0"
+        ]
+      },
+      {
+        "market": "The Agricultural Produce Market Committee-Amreli",
+        "variety": "Other",
+        "arrivals": "10.8",
+        "minimum": "1,170",
+        "maximum": "1,455",
+        "modal": "1,440",
+        "source": [
+          "5850.0",
+          "7275.0",
+          "7200.0"
+        ]
+      },
+      {
+        "market": "JASDAN APMC",
+        "variety": "Desi (Whole)",
+        "arrivals": "12.5",
+        "minimum": "1,100",
+        "maximum": "1,440",
+        "modal": "1,300",
+        "source": [
+          "5500.0",
+          "7200.0",
+          "6500.0"
+        ]
+      },
+      {
+        "market": "Botad APMC",
+        "variety": "Other",
+        "arrivals": "5.1000000000000005",
+        "minimum": "1,150",
+        "maximum": "1,492",
+        "modal": "1,331",
+        "source": [
+          "5750.0",
+          "7460.0",
+          "6655.0"
+        ]
+      },
+      {
+        "market": "Harij APMC",
+        "variety": "Average (Whole)",
+        "arrivals": "2.5",
+        "minimum": "1,250",
+        "maximum": "1,441",
+        "modal": "1,346",
+        "source": [
+          "6250.0",
+          "7205.0",
+          "6730.0"
+        ]
+      }
+    ]
+  },
+  {
+    "crop": "Cummin Seed(Jeera)",
+    "name": "જીરું",
+    "slug": "Cumin",
+    "rows": [
+      {
+        "market": "Unjha APMC",
+        "variety": "Cummin Seed(Jeera)",
+        "arrivals": "165.0",
+        "minimum": "4,026",
+        "maximum": "5,300",
+        "modal": "4,860",
+        "source": [
+          "20130.0",
+          "26500.0",
+          "24300.0"
+        ]
+      },
+      {
+        "market": "Rajkot APMC",
+        "variety": "Cummin Seed(Jeera)",
+        "arrivals": "60.0",
+        "minimum": "4,375",
+        "maximum": "4,858",
+        "modal": "4,710",
+        "source": [
+          "21875.0",
+          "24290.0",
+          "23550.0"
+        ]
+      },
+      {
+        "market": "Gondal APMC",
+        "variety": "Cummin Seed(Jeera)",
+        "arrivals": "82.2",
+        "minimum": "2,451",
+        "maximum": "4,911",
+        "modal": "4,711",
+        "source": [
+          "12255.0",
+          "24555.0",
+          "23555.0"
+        ]
+      },
+      {
+        "market": "The Agricultural Produce Market Committee-Amreli",
+        "variety": "Cummin Seed(Jeera)",
+        "arrivals": "1.8",
+        "minimum": "810",
+        "maximum": "4,630",
+        "modal": "4,490",
+        "source": [
+          "4050.0",
+          "23150.0",
+          "22450.0"
+        ]
+      },
+      {
+        "market": "JASDAN APMC",
+        "variety": "Cummin Seed(Jeera)",
+        "arrivals": "40.0",
+        "minimum": "2,500",
+        "maximum": "4,875",
+        "modal": "4,750",
+        "source": [
+          "12500.0",
+          "24375.0",
+          "23750.0"
+        ]
+      },
+      {
+        "market": "APMC HALVAD",
+        "variety": "Cummin Seed(Jeera)",
+        "arrivals": "25.0",
+        "minimum": "4,500",
+        "maximum": "4,850",
+        "modal": "4,800",
+        "source": [
+          "22500.0",
+          "24250.0",
+          "24000.0"
+        ]
+      }
+    ]
+  },
+  {
+    "crop": "Castor Seed",
+    "name": "એરંડા",
+    "slug": "Castor",
+    "rows": [
+      {
+        "market": "Rajkot APMC",
+        "variety": "Castor seed",
+        "arrivals": "40.0",
+        "minimum": "1,160",
+        "maximum": "1,528",
+        "modal": "1,400",
+        "source": [
+          "5800.0",
+          "7640.0",
+          "7000.0"
+        ]
+      },
+      {
+        "market": "Gondal APMC",
+        "variety": "Castor seed",
+        "arrivals": "36.0",
+        "minimum": "1,131",
+        "maximum": "1,501",
+        "modal": "1,481",
+        "source": [
+          "5655.0",
+          "7505.0",
+          "7405.0"
+        ]
+      },
+      {
+        "market": "The Agricultural Produce Market Committee-Amreli",
+        "variety": "Castor seed",
+        "arrivals": "25.8",
+        "minimum": "1,010",
+        "maximum": "1,515",
+        "modal": "1,490",
+        "source": [
+          "5050.0",
+          "7575.0",
+          "7450.0"
+        ]
+      },
+      {
+        "market": "Patan APMC",
+        "variety": "Other",
+        "arrivals": "78.75",
+        "minimum": "1,510",
+        "maximum": "1,564",
+        "modal": "1,543",
+        "source": [
+          "7550.0",
+          "7820.0",
+          "7715.0"
+        ]
+      },
+      {
+        "market": "Deesa APMC",
+        "variety": "Other",
+        "arrivals": "15.3",
+        "minimum": "1,525",
+        "maximum": "1,540",
+        "modal": "1,535",
+        "source": [
+          "7625.0",
+          "7700.0",
+          "7675.0"
+        ]
+      },
+      {
+        "market": "APMC HALVAD",
+        "variety": "Castor seed",
+        "arrivals": "56.08",
+        "minimum": "1,460",
+        "maximum": "1,535",
+        "modal": "1,510",
+        "source": [
+          "7300.0",
+          "7675.0",
+          "7550.0"
+        ]
+      }
+    ]
+  },
+  {
+    "crop": "Sesamum(Sesame,Gingelly,Til)",
+    "name": "તલ",
+    "slug": "Sesame",
+    "rows": [
+      {
+        "market": "Rajkot APMC",
+        "variety": "White",
+        "arrivals": "30.0",
+        "minimum": "2,335",
+        "maximum": "2,975",
+        "modal": "2,690",
+        "source": [
+          "11675.0",
+          "14875.0",
+          "13450.0"
+        ]
+      },
+      {
+        "market": "Gondal APMC",
+        "variety": "White",
+        "arrivals": "19.0",
+        "minimum": "2,351",
+        "maximum": "2,981",
+        "modal": "2,821",
+        "source": [
+          "11755.0",
+          "14905.0",
+          "14105.0"
+        ]
+      },
+      {
+        "market": "The Agricultural Produce Market Committee-Amreli",
+        "variety": "White",
+        "arrivals": "12.8",
+        "minimum": "2,380",
+        "maximum": "3,835",
+        "modal": "3,355",
+        "source": [
+          "11900.0",
+          "19175.0",
+          "16775.0"
+        ]
+      },
+      {
+        "market": "Unjha APMC",
+        "variety": "White",
+        "arrivals": "16.0",
+        "minimum": "2,770",
+        "maximum": "2,770",
+        "modal": "2,770",
+        "source": [
+          "13850.0",
+          "13850.0",
+          "13850.0"
+        ]
+      },
+      {
+        "market": "Botad APMC",
+        "variety": "Black",
+        "arrivals": "6.0",
+        "minimum": "1,600",
+        "maximum": "1,815",
+        "modal": "1,718",
+        "source": [
+          "8000.0",
+          "9075.0",
+          "8590.0"
+        ]
+      },
+      {
+        "market": "JASDAN APMC",
+        "variety": "Black",
+        "arrivals": "3.0",
+        "minimum": "2,000",
+        "maximum": "3,433",
+        "modal": "2,900",
+        "source": [
+          "10000.0",
+          "17165.0",
+          "14500.0"
+        ]
+      }
+    ]
+  },
+  {
+    "crop": "Soyabean",
+    "name": "સોયાબીન",
+    "slug": "Soybean",
+    "rows": [
+      {
+        "market": "Rajkot APMC",
+        "variety": "Soyabeen",
+        "arrivals": "80.0",
+        "minimum": "1,350",
+        "maximum": "1,464",
+        "modal": "1,442",
+        "source": [
+          "6750.0",
+          "7320.0",
+          "7210.0"
+        ]
+      },
+      {
+        "market": "Gondal APMC",
+        "variety": "Soyabeen",
+        "arrivals": "177.5",
+        "minimum": "1,000",
+        "maximum": "1,591",
+        "modal": "1,441",
+        "source": [
+          "5000.0",
+          "7955.0",
+          "7205.0"
+        ]
+      },
+      {
+        "market": "The Agricultural Produce Market Committee-Amreli",
+        "variety": "Soyabeen",
+        "arrivals": "13.200000000000001",
+        "minimum": "800",
+        "maximum": "1,455",
+        "modal": "1,450",
+        "source": [
+          "4000.0",
+          "7275.0",
+          "7250.0"
+        ]
+      },
+      {
+        "market": "Visavadar APMC",
+        "variety": "Black",
+        "arrivals": "52.7",
+        "minimum": "1,275",
+        "maximum": "1,531",
+        "modal": "1,403",
+        "source": [
+          "6375.0",
+          "7655.0",
+          "7015.0"
+        ]
+      },
+      {
+        "market": "JASDAN APMC",
+        "variety": "Soyabeen",
+        "arrivals": "12.5",
+        "minimum": "1,200",
+        "maximum": "1,425",
+        "modal": "1,350",
+        "source": [
+          "6000.0",
+          "7125.0",
+          "6750.0"
+        ]
+      },
+      {
+        "market": "Upleta APMC",
+        "variety": "Soyabeen",
+        "arrivals": "8.5",
+        "minimum": "1,350",
+        "maximum": "1,412",
+        "modal": "1,400",
+        "source": [
+          "6750.0",
+          "7060.0",
+          "7000.0"
+        ]
+      }
+    ]
+  },
+  {
+    "crop": "Bajra(Pearl Millet/Cumbu)",
+    "name": "બાજરી",
+    "slug": "Bajra",
+    "rows": [
+      {
+        "market": "Rajkot APMC",
+        "variety": "Deshi",
+        "arrivals": "0.5",
+        "minimum": "400",
+        "maximum": "532",
+        "modal": "476",
+        "source": [
+          "2000.0",
+          "2660.0",
+          "2380.0"
+        ]
+      },
+      {
+        "market": "Gondal APMC",
+        "variety": "Hybrid",
+        "arrivals": "0.7000000000000001",
+        "minimum": "471",
+        "maximum": "501",
+        "modal": "501",
+        "source": [
+          "2355.0",
+          "2505.0",
+          "2505.0"
+        ]
+      },
+      {
+        "market": "The Agricultural Produce Market Committee-Amreli",
+        "variety": "Other",
+        "arrivals": "0.4",
+        "minimum": "615",
+        "maximum": "615",
+        "modal": "615",
+        "source": [
+          "3075.0",
+          "3075.0",
+          "3075.0"
+        ]
+      },
+      {
+        "market": "Deesa APMC",
+        "variety": "Bold",
+        "arrivals": "57.300000000000004",
+        "minimum": "511",
+        "maximum": "580",
+        "modal": "565",
+        "source": [
+          "2555.0",
+          "2900.0",
+          "2825.0"
+        ]
+      },
+      {
+        "market": "Thara APMC",
+        "variety": "Other",
+        "arrivals": "13.100000000000001",
+        "minimum": "546",
+        "maximum": "560",
+        "modal": "553",
+        "source": [
+          "2730.0",
+          "2800.0",
+          "2765.0"
+        ]
+      },
+      {
+        "market": "Deesa(Bhildi) APMC",
+        "variety": "Other",
+        "arrivals": "9.9",
+        "minimum": "490",
+        "maximum": "570",
+        "modal": "550",
+        "source": [
+          "2450.0",
+          "2850.0",
+          "2750.0"
+        ]
+      }
+    ]
+  },
+  {
+    "crop": "Onion",
+    "name": "ડુંગળી",
+    "slug": "Onion",
+    "rows": [
+      {
+        "market": "Mahuva(Station Road) APMC",
+        "variety": "Red",
+        "arrivals": "3038.25",
+        "minimum": "150",
+        "maximum": "361",
+        "modal": "255.6",
+        "source": [
+          "750.0",
+          "1805.0",
+          "1278.0"
+        ]
+      },
+      {
+        "market": "Bhavnagar APMC",
+        "variety": "Red",
+        "arrivals": "956.9",
+        "minimum": "223.4",
+        "maximum": "223.4",
+        "modal": "223.4",
+        "source": [
+          "1117.0",
+          "1117.0",
+          "1117.0"
+        ]
+      },
+      {
+        "market": "Rajkot(Veg.Sub Yard) APMC",
+        "variety": "Onion",
+        "arrivals": "539.7",
+        "minimum": "110",
+        "maximum": "305",
+        "modal": "280",
+        "source": [
+          "550.0",
+          "1525.0",
+          "1400.0"
+        ]
+      },
+      {
+        "market": "Deesa(Deesa Veg Yard) APMC",
+        "variety": "Other",
+        "arrivals": "79.80000000000001",
+        "minimum": "300",
+        "maximum": "400",
+        "modal": "350",
+        "source": [
+          "1500.0",
+          "2000.0",
+          "1750.0"
+        ]
+      },
+      {
+        "market": "Mehsana(Mehsana Veg) APMC",
+        "variety": "Onion",
+        "arrivals": "70.7",
+        "minimum": "140",
+        "maximum": "460",
+        "modal": "340",
+        "source": [
+          "700.0",
+          "2300.0",
+          "1700.0"
+        ]
+      },
+      {
+        "market": "Anand(Veg,Yard,Anand) APMC",
+        "variety": "Onion",
+        "arrivals": "70.3",
+        "minimum": "300",
+        "maximum": "500",
+        "modal": "400",
+        "source": [
+          "1500.0",
+          "2500.0",
+          "2000.0"
+        ]
+      }
+    ]
+  },
+  {
+    "crop": "Potato",
+    "name": "બટાકા",
+    "slug": "Potato",
+    "rows": [
+      {
+        "market": "Deesa(Deesa Veg Yard) APMC",
+        "variety": "Other",
+        "arrivals": "140.0",
+        "minimum": "120",
+        "maximum": "180",
+        "modal": "150",
+        "source": [
+          "600.0",
+          "900.0",
+          "750.0"
+        ]
+      },
+      {
+        "market": "Rajkot(Veg.Sub Yard) APMC",
+        "variety": "Potato",
+        "arrivals": "372.0",
+        "minimum": "62",
+        "maximum": "271",
+        "modal": "166",
+        "source": [
+          "310.0",
+          "1355.0",
+          "830.0"
+        ]
+      },
+      {
+        "market": "Gondal(Veg.market Gondal) APMC",
+        "variety": "Potato",
+        "arrivals": "43.95",
+        "minimum": "120",
+        "maximum": "250",
+        "modal": "185",
+        "source": [
+          "600.0",
+          "1250.0",
+          "925.0"
+        ]
+      },
+      {
+        "market": "Mehsana(Mehsana Veg) APMC",
+        "variety": "Potato",
+        "arrivals": "122.4",
+        "minimum": "50",
+        "maximum": "220",
+        "modal": "170",
+        "source": [
+          "250.0",
+          "1100.0",
+          "850.0"
+        ]
+      },
+      {
+        "market": "Anand(Veg,Yard,Anand) APMC",
+        "variety": "Potato",
+        "arrivals": "120.10000000000001",
+        "minimum": "140",
+        "maximum": "160",
+        "modal": "150",
+        "source": [
+          "700.0",
+          "800.0",
+          "750.0"
+        ]
+      },
+      {
+        "market": "Navsari APMC",
+        "variety": "Potato",
+        "arrivals": "43.0",
+        "minimum": "120",
+        "maximum": "360",
+        "modal": "240",
+        "source": [
+          "600.0",
+          "1800.0",
+          "1200.0"
+        ]
+      }
+    ]
+  },
+  {
+    "crop": "Corriander seed",
+    "name": "ધાણા",
+    "slug": "Coriander",
+    "rows": [
+      {
+        "market": "Rajkot APMC",
+        "variety": "Coriander Seed",
+        "arrivals": "5.0",
+        "minimum": "2,020",
+        "maximum": "2,240",
+        "modal": "2,150",
+        "source": [
+          "10100.0",
+          "11200.0",
+          "10750.0"
+        ]
+      },
+      {
+        "market": "Gondal APMC",
+        "variety": "Coriander Seed",
+        "arrivals": "93.2",
+        "minimum": "1,851",
+        "maximum": "2,521",
+        "modal": "2,341",
+        "source": [
+          "9255.0",
+          "12605.0",
+          "11705.0"
+        ]
+      },
+      {
+        "market": "Jam Jodhpur APMC",
+        "variety": "Coriander Seed",
+        "arrivals": "2.0",
+        "minimum": "2,300",
+        "maximum": "2,450",
+        "modal": "2,370",
+        "source": [
+          "11500.0",
+          "12250.0",
+          "11850.0"
+        ]
+      },
+      {
+        "market": "Jam Khambalia APMC",
+        "variety": "Other",
+        "arrivals": "1.2000000000000002",
+        "minimum": "1,900",
+        "maximum": "2,320",
+        "modal": "2,100",
+        "source": [
+          "9500.0",
+          "11600.0",
+          "10500.0"
+        ]
+      },
+      {
+        "market": "Porbandar APMC",
+        "variety": "Coriander Seed",
+        "arrivals": "0.30000000000000004",
+        "minimum": "2,250",
+        "maximum": "2,600",
+        "modal": "2,425",
+        "source": [
+          "11250.0",
+          "13000.0",
+          "12125.0"
+        ]
+      },
+      {
+        "market": "APMC Bagasara",
+        "variety": "A-1, Green",
+        "arrivals": "0.2",
+        "minimum": "2,250",
+        "maximum": "2,350",
+        "modal": "2,300",
+        "source": [
+          "11250.0",
+          "11750.0",
+          "11500.0"
+        ]
+      }
+    ]
+  },
+  {
+    "crop": "Green Gram(Moong)(Whole)",
+    "name": "મગ",
+    "slug": "Moong",
+    "rows": [
+      {
+        "market": "Rajkot APMC",
+        "variety": "Green (Whole)",
+        "arrivals": "20.0",
+        "minimum": "1,361",
+        "maximum": "1,850",
+        "modal": "1,700",
+        "source": [
+          "6805.0",
+          "9250.0",
+          "8500.0"
+        ]
+      },
+      {
+        "market": "Gondal APMC",
+        "variety": "Green (Whole)",
+        "arrivals": "22.0",
+        "minimum": "1,000",
+        "maximum": "1,781",
+        "modal": "1,611",
+        "source": [
+          "5000.0",
+          "8905.0",
+          "8055.0"
+        ]
+      },
+      {
+        "market": "The Agricultural Produce Market Committee-Amreli",
+        "variety": "Other",
+        "arrivals": "1.9000000000000001",
+        "minimum": "1,420",
+        "maximum": "1,965",
+        "modal": "1,780",
+        "source": [
+          "7100.0",
+          "9825.0",
+          "8900.0"
+        ]
+      },
+      {
+        "market": "Visavadar APMC",
+        "variety": "Other",
+        "arrivals": "6.2",
+        "minimum": "1,430",
+        "maximum": "1,736",
+        "modal": "1,583",
+        "source": [
+          "7150.0",
+          "8680.0",
+          "7915.0"
+        ]
+      },
+      {
+        "market": "Botad APMC",
+        "variety": "Local",
+        "arrivals": "1.6",
+        "minimum": "850",
+        "maximum": "1,470",
+        "modal": "1,170",
+        "source": [
+          "4250.0",
+          "7350.0",
+          "5850.0"
+        ]
+      },
+      {
+        "market": "Mahuva(Station Road) APMC",
+        "variety": "Hybrid",
+        "arrivals": "1.1",
+        "minimum": "1,100",
+        "maximum": "2,892",
+        "modal": "2,016",
+        "source": [
+          "5500.0",
+          "14460.0",
+          "10080.0"
+        ]
+      }
+    ]
+  },
+  {
+    "crop": "Red gram/Arhar/Tur(whole)",
+    "name": "તુવેર",
+    "slug": "Tur",
+    "rows": [
+      {
+        "market": "Rajkot APMC",
+        "variety": "Arhar (Whole)",
+        "arrivals": "44.0",
+        "minimum": "1,234",
+        "maximum": "2,070",
+        "modal": "1,700",
+        "source": [
+          "6170.0",
+          "10350.0",
+          "8500.0"
+        ]
+      },
+      {
+        "market": "Gondal APMC",
+        "variety": "Arhar (Whole)",
+        "arrivals": "27.200000000000003",
+        "minimum": "901",
+        "maximum": "1,981",
+        "modal": "1,851",
+        "source": [
+          "4505.0",
+          "9905.0",
+          "9255.0"
+        ]
+      },
+      {
+        "market": "JASDAN APMC",
+        "variety": "Arhar (Whole)",
+        "arrivals": "20.0",
+        "minimum": "1,300",
+        "maximum": "1,975",
+        "modal": "1,800",
+        "source": [
+          "6500.0",
+          "9875.0",
+          "9000.0"
+        ]
+      },
+      {
+        "market": "Mahuva(Station Road) APMC",
+        "variety": "Desi(Whole)",
+        "arrivals": "4.25",
+        "minimum": "1,073",
+        "maximum": "1,871",
+        "modal": "1,472",
+        "source": [
+          "5365.0",
+          "9355.0",
+          "7360.0"
+        ]
+      },
+      {
+        "market": "Visavadar APMC",
+        "variety": "Other",
+        "arrivals": "3.3000000000000003",
+        "minimum": "1,650",
+        "maximum": "1,736",
+        "modal": "1,693",
+        "source": [
+          "8250.0",
+          "8680.0",
+          "8465.0"
+        ]
+      },
+      {
+        "market": "Bhavnagar APMC",
+        "variety": "Other",
+        "arrivals": "1.25",
+        "minimum": "1,420.4",
+        "maximum": "1,420.4",
+        "modal": "1,420.4",
+        "source": [
+          "7102.0",
+          "7102.0",
+          "7102.0"
+        ]
+      }
+    ]
+  },
+  {
+    "crop": "Black Gram(Urd Beans)(Whole)",
+    "name": "અડદ",
+    "slug": "Urad",
+    "rows": [
+      {
+        "market": "Rajkot APMC",
+        "variety": "Black Gram (Whole)",
+        "arrivals": "34.0",
+        "minimum": "1,600",
+        "maximum": "1,860",
+        "modal": "1,750",
+        "source": [
+          "8000.0",
+          "9300.0",
+          "8750.0"
+        ]
+      },
+      {
+        "market": "The Agricultural Produce Market Committee-Amreli",
+        "variety": "Other",
+        "arrivals": "0.30000000000000004",
+        "minimum": "1,125",
+        "maximum": "1,785",
+        "modal": "1,720",
+        "source": [
+          "5625.0",
+          "8925.0",
+          "8600.0"
+        ]
+      },
+      {
+        "market": "Botad APMC",
+        "variety": "Local",
+        "arrivals": "18.1",
+        "minimum": "1,600",
+        "maximum": "1,815",
+        "modal": "1,718",
+        "source": [
+          "8000.0",
+          "9075.0",
+          "8590.0"
+        ]
+      },
+      {
+        "market": "Patan APMC",
+        "variety": "Other",
+        "arrivals": "14.440000000000001",
+        "minimum": "1,470",
+        "maximum": "1,789",
+        "modal": "1,640",
+        "source": [
+          "7350.0",
+          "8945.0",
+          "8200.0"
+        ]
+      },
+      {
+        "market": "Harij APMC",
+        "variety": "Other",
+        "arrivals": "13.0",
+        "minimum": "1,550",
+        "maximum": "1,840",
+        "modal": "1,695",
+        "source": [
+          "7750.0",
+          "9200.0",
+          "8475.0"
+        ]
+      },
+      {
+        "market": "Kadi APMC",
+        "variety": "Black Gram (Whole)",
+        "arrivals": "11.3",
+        "minimum": "1,530",
+        "maximum": "1,960",
+        "modal": "1,800",
+        "source": [
+          "7650.0",
+          "9800.0",
+          "9000.0"
+        ]
+      }
+    ]
+  },
+  {
+    "crop": "Mustard",
+    "name": "રાયડો",
+    "slug": "Mustard",
+    "rows": [
+      {
+        "market": "Tharad APMC",
+        "variety": "Other",
+        "arrivals": "22.900000000000002",
+        "minimum": "1,600",
+        "maximum": "1,665",
+        "modal": "1,632",
+        "source": [
+          "8000.0",
+          "8325.0",
+          "8160.0"
+        ]
+      },
+      {
+        "market": "Patan APMC",
+        "variety": "Other",
+        "arrivals": "15.81",
+        "minimum": "1,548",
+        "maximum": "1,643",
+        "modal": "1,590",
+        "source": [
+          "7740.0",
+          "8215.0",
+          "7950.0"
+        ]
+      },
+      {
+        "market": "Deesa APMC",
+        "variety": "Other",
+        "arrivals": "4.7",
+        "minimum": "1,621",
+        "maximum": "1,621",
+        "modal": "1,621",
+        "source": [
+          "8105.0",
+          "8105.0",
+          "8105.0"
+        ]
+      },
+      {
+        "market": "Lakhani APMC",
+        "variety": "Mustard",
+        "arrivals": "4.2",
+        "minimum": "1,630.4",
+        "maximum": "1,630.4",
+        "modal": "1,630.4",
+        "source": [
+          "8152.0",
+          "8152.0",
+          "8152.0"
+        ]
+      },
+      {
+        "market": "Siddhpur APMC",
+        "variety": "Mustard",
+        "arrivals": "1.7000000000000002",
+        "minimum": "1,622",
+        "maximum": "1,622",
+        "modal": "1,622",
+        "source": [
+          "8110.0",
+          "8110.0",
+          "8110.0"
+        ]
+      },
+      {
+        "market": "Deesa(Bhildi) APMC",
+        "variety": "Mustard",
+        "arrivals": "0.9",
+        "minimum": "1,522",
+        "maximum": "1,522",
+        "modal": "1,522",
+        "source": [
+          "7610.0",
+          "7610.0",
+          "7610.0"
+        ]
+      }
+    ]
+  },
+  {
+    "crop": "Maize",
+    "name": "મકાઈ",
+    "slug": "Maize",
+    "rows": [
+      {
+        "market": "The Agricultural Produce Market Committee-Amreli",
+        "variety": "Other",
+        "arrivals": "0.2",
+        "minimum": "520",
+        "maximum": "620",
+        "modal": "580",
+        "source": [
+          "2600.0",
+          "3100.0",
+          "2900.0"
+        ]
+      },
+      {
+        "market": "Garudeshwal APMC",
+        "variety": "Deshi Red",
+        "arrivals": "3.5",
+        "minimum": "478",
+        "maximum": "478",
+        "modal": "478",
+        "source": [
+          "2390.0",
+          "2390.0",
+          "2390.0"
+        ]
+      },
+      {
+        "market": "JASDAN APMC",
+        "variety": "Hybrid/Local",
+        "arrivals": "0.5",
+        "minimum": "400",
+        "maximum": "600",
+        "modal": "500",
+        "source": [
+          "2000.0",
+          "3000.0",
+          "2500.0"
+        ]
+      },
+      {
+        "market": "Morva Hafad APMC",
+        "variety": "Deshi White",
+        "arrivals": "0.5",
+        "minimum": "450",
+        "maximum": "500",
+        "modal": "475",
+        "source": [
+          "2250.0",
+          "2500.0",
+          "2375.0"
+        ]
+      },
+      {
+        "market": "Palanpur APMC",
+        "variety": "Deshi Red",
+        "arrivals": "0.41",
+        "minimum": "561",
+        "maximum": "561",
+        "modal": "561",
+        "source": [
+          "2805.0",
+          "2805.0",
+          "2805.0"
+        ]
+      }
+    ]
+  },
+  {
+    "crop": "Jowar(Sorghum)",
+    "name": "જુવાર",
+    "slug": "Jowar",
+    "rows": [
+      {
+        "market": "Rajkot APMC",
+        "variety": "Jowar (Yellow)",
+        "arrivals": "16.0",
+        "minimum": "450",
+        "maximum": "600",
+        "modal": "575",
+        "source": [
+          "2250.0",
+          "3000.0",
+          "2875.0"
+        ]
+      },
+      {
+        "market": "Gondal APMC",
+        "variety": "Jowar ( White)",
+        "arrivals": "0.6000000000000001",
+        "minimum": "621",
+        "maximum": "1,171",
+        "modal": "1,171",
+        "source": [
+          "3105.0",
+          "5855.0",
+          "5855.0"
+        ]
+      },
+      {
+        "market": "The Agricultural Produce Market Committee-Amreli",
+        "variety": "Other",
+        "arrivals": "0.5",
+        "minimum": "630",
+        "maximum": "1,325",
+        "modal": "1,300",
+        "source": [
+          "3150.0",
+          "6625.0",
+          "6500.0"
+        ]
+      },
+      {
+        "market": "Botad APMC",
+        "variety": "Local",
+        "arrivals": "3.4000000000000004",
+        "minimum": "450",
+        "maximum": "1,255",
+        "modal": "863",
+        "source": [
+          "2250.0",
+          "6275.0",
+          "4315.0"
+        ]
+      },
+      {
+        "market": "Vankaner APMC",
+        "variety": "Jowar ( White)",
+        "arrivals": "2.9000000000000004",
+        "minimum": "1,000",
+        "maximum": "1,301",
+        "modal": "1,280",
+        "source": [
+          "5000.0",
+          "6505.0",
+          "6400.0"
+        ]
+      },
+      {
+        "market": "Siddhpur APMC",
+        "variety": "Jowar ( White)",
+        "arrivals": "2.375",
+        "minimum": "1,050",
+        "maximum": "1,265",
+        "modal": "1,157.4",
+        "source": [
+          "5250.0",
+          "6325.0",
+          "5787.0"
+        ]
+      }
+    ]
+  },
+  {
+    "crop": "Paddy(Common)",
+    "name": "ડાંગર",
+    "slug": "Paddy",
+    "rows": [
+      {
+        "market": "Sanad APMC",
+        "variety": "Other",
+        "arrivals": "294.0",
+        "minimum": "483",
+        "maximum": "483",
+        "modal": "483",
+        "source": [
+          "2415.0",
+          "2415.0",
+          "2415.0"
+        ]
+      },
+      {
+        "market": "Kadi APMC",
+        "variety": "Paddy",
+        "arrivals": "190.0",
+        "minimum": "390",
+        "maximum": "636",
+        "modal": "580",
+        "source": [
+          "1950.0",
+          "3180.0",
+          "2900.0"
+        ]
+      },
+      {
+        "market": "Dehgam APMC",
+        "variety": "Other",
+        "arrivals": "37.7",
+        "minimum": "495",
+        "maximum": "568",
+        "modal": "531.4",
+        "source": [
+          "2475.0",
+          "2840.0",
+          "2657.0"
+        ]
+      },
+      {
+        "market": "Mandvi APMC",
+        "variety": "Other",
+        "arrivals": "11.25",
+        "minimum": "400",
+        "maximum": "510",
+        "modal": "455",
+        "source": [
+          "2000.0",
+          "2550.0",
+          "2275.0"
+        ]
+      },
+      {
+        "market": "Borsad APMC",
+        "variety": "Other",
+        "arrivals": "3.0",
+        "minimum": "520",
+        "maximum": "520",
+        "modal": "520",
+        "source": [
+          "2600.0",
+          "2600.0",
+          "2600.0"
+        ]
+      },
+      {
+        "market": "Morva Hafad APMC",
+        "variety": "Paddy",
+        "arrivals": "2.5",
+        "minimum": "380",
+        "maximum": "520",
+        "modal": "450",
+        "source": [
+          "1900.0",
+          "2600.0",
+          "2250.0"
+        ]
+      }
+    ]
+  },
+  {
+    "crop": "Tomato",
+    "name": "ટામેટાં",
+    "slug": "Tomato",
+    "rows": [
+      {
+        "market": "Rajkot(Veg.Sub Yard) APMC",
+        "variety": "Tomato",
+        "arrivals": "432.5",
+        "minimum": "207",
+        "maximum": "412",
+        "modal": "309",
+        "source": [
+          "1035.0",
+          "2060.0",
+          "1545.0"
+        ]
+      },
+      {
+        "market": "Gondal(Veg.market Gondal) APMC",
+        "variety": "Tomato",
+        "arrivals": "19.46",
+        "minimum": "80",
+        "maximum": "400",
+        "modal": "240",
+        "source": [
+          "400.0",
+          "2000.0",
+          "1200.0"
+        ]
+      },
+      {
+        "market": "Anand(Veg,Yard,Anand) APMC",
+        "variety": "Tomato",
+        "arrivals": "38.400000000000006",
+        "minimum": "100",
+        "maximum": "200",
+        "modal": "150",
+        "source": [
+          "500.0",
+          "1000.0",
+          "750.0"
+        ]
+      },
+      {
+        "market": "Deesa(Deesa Veg Yard) APMC",
+        "variety": "Other",
+        "arrivals": "37.6",
+        "minimum": "100",
+        "maximum": "300",
+        "modal": "200",
+        "source": [
+          "500.0",
+          "1500.0",
+          "1000.0"
+        ]
+      },
+      {
+        "market": "Mehsana(Mehsana Veg) APMC",
+        "variety": "Tomato",
+        "arrivals": "25.8",
+        "minimum": "60",
+        "maximum": "240",
+        "modal": "180",
+        "source": [
+          "300.0",
+          "1200.0",
+          "900.0"
+        ]
+      },
+      {
+        "market": "Porbandar APMC",
+        "variety": "Deshi",
+        "arrivals": "24.6",
+        "minimum": "200",
+        "maximum": "300",
+        "modal": "250",
+        "source": [
+          "1000.0",
+          "1500.0",
+          "1250.0"
+        ]
+      }
+    ]
+  },
+  {
+    "crop": "Garlic",
+    "name": "લસણ",
+    "slug": "Garlic",
+    "rows": [
+      {
+        "market": "Rajkot APMC",
+        "variety": "Garlic",
+        "arrivals": "70.0",
+        "minimum": "800",
+        "maximum": "2,600",
+        "modal": "1,400",
+        "source": [
+          "4000.0",
+          "13000.0",
+          "7000.0"
+        ]
+      },
+      {
+        "market": "Deesa(Deesa Veg Yard) APMC",
+        "variety": "Other",
+        "arrivals": "7.2",
+        "minimum": "2,000",
+        "maximum": "4,000",
+        "modal": "3,000",
+        "source": [
+          "10000.0",
+          "20000.0",
+          "15000.0"
+        ]
+      },
+      {
+        "market": "Porbandar APMC",
+        "variety": "Average",
+        "arrivals": "1.2000000000000002",
+        "minimum": "2,000",
+        "maximum": "3,000",
+        "modal": "2,500",
+        "source": [
+          "10000.0",
+          "15000.0",
+          "12500.0"
+        ]
+      },
+      {
+        "market": "Visavadar APMC",
+        "variety": "Other",
+        "arrivals": "1.02",
+        "minimum": "650",
+        "maximum": "1,496",
+        "modal": "1,073",
+        "source": [
+          "3250.0",
+          "7480.0",
+          "5365.0"
+        ]
+      },
+      {
+        "market": "Dahod(Veg. Market) APMC",
+        "variety": "Garlic",
+        "arrivals": "0.3",
+        "minimum": "1,600",
+        "maximum": "3,200",
+        "modal": "2,400",
+        "source": [
+          "8000.0",
+          "16000.0",
+          "12000.0"
+        ]
+      },
+      {
+        "market": "JASDAN APMC",
+        "variety": "Garlic",
+        "arrivals": "0.2",
+        "minimum": "1,100",
+        "maximum": "1,400",
+        "modal": "1,300",
+        "source": [
+          "5500.0",
+          "7000.0",
+          "6500.0"
+        ]
+      }
+    ]
+  },
+  {
+    "crop": "Guar Seed(Cluster Beans Seed)",
+    "name": "ગુવાર બીજ",
+    "slug": "GuarSeed",
+    "rows": [
+      {
+        "market": "Visnagar APMC",
+        "variety": "Other",
+        "arrivals": "44.800000000000004",
+        "minimum": "1,450",
+        "maximum": "1,506",
+        "modal": "1,478",
+        "source": [
+          "7250.0",
+          "7530.0",
+          "7390.0"
+        ]
+      },
+      {
+        "market": "Siddhpur APMC",
+        "variety": "Whole",
+        "arrivals": "15.580000000000002",
+        "minimum": "1,505",
+        "maximum": "1,549",
+        "modal": "1,527",
+        "source": [
+          "7525.0",
+          "7745.0",
+          "7635.0"
+        ]
+      },
+      {
+        "market": "Lakhani APMC",
+        "variety": "Other",
+        "arrivals": "12.6",
+        "minimum": "1,354",
+        "maximum": "1,354",
+        "modal": "1,354",
+        "source": [
+          "6770.0",
+          "6770.0",
+          "6770.0"
+        ]
+      },
+      {
+        "market": "Tharad APMC",
+        "variety": "Other",
+        "arrivals": "11.100000000000001",
+        "minimum": "1,326",
+        "maximum": "1,520",
+        "modal": "1,423",
+        "source": [
+          "6630.0",
+          "7600.0",
+          "7115.0"
+        ]
+      },
+      {
+        "market": "Bhabhar APMC",
+        "variety": "Other",
+        "arrivals": "9.1",
+        "minimum": "1,446",
+        "maximum": "1,500",
+        "modal": "1,473",
+        "source": [
+          "7230.0",
+          "7500.0",
+          "7365.0"
+        ]
+      },
+      {
+        "market": "Palanpur APMC",
+        "variety": "Other",
+        "arrivals": "1.22",
+        "minimum": "1,484.5",
+        "maximum": "1,484.5",
+        "modal": "1,484.5",
+        "source": [
+          "7422.5",
+          "7422.5",
+          "7422.5"
+        ]
+      }
+    ]
+  },
+  {
+    "crop": "Isabgul(Psyllium)",
+    "name": "ઈસબગુલ",
+    "slug": "Isabgul",
+    "rows": [
+      {
+        "market": "Unjha APMC",
+        "variety": "Isabgul (Psyllium)",
+        "arrivals": "676.66",
+        "minimum": "2,320",
+        "maximum": "3,765",
+        "modal": "3,270",
+        "source": [
+          "11600.0",
+          "18825.0",
+          "16350.0"
+        ]
+      },
+      {
+        "market": "Tharad APMC",
+        "variety": "Other",
+        "arrivals": "6.1000000000000005",
+        "minimum": "2,101",
+        "maximum": "3,561",
+        "modal": "2,831",
+        "source": [
+          "10505.0",
+          "17805.0",
+          "14155.0"
+        ]
+      }
+    ]
+  }
+]
