@@ -1,0 +1,59 @@
+name: Diagnose official market data API
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  network-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Locate connection failure (credentials never printed)
+        env:
+          DATA_GOV_API_KEY: ${{ secrets.DATA_GOV_API_KEY }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json, os, socket, ssl, time
+          from urllib.error import HTTPError, URLError
+          from urllib.parse import urlencode
+          from urllib.request import Request, urlopen, getproxies
+          hosts = ('www.data.gov.in', 'api.data.gov.in')
+          print('HTTPS proxy configured:', bool(getproxies().get('https')), flush=True)
+          for host in hosts:
+              print('Host:', host, flush=True)
+              started = time.monotonic()
+              try:
+                  entries = socket.getaddrinfo(host, 443, type=socket.SOCK_STREAM)
+                  print('DNS OK; families:', sorted({str(e[0].name) for e in entries}), 'seconds:', round(time.monotonic()-started, 2), flush=True)
+              except OSError as exc:
+                  print('DNS failure:', type(exc).__name__, flush=True)
+                  continue
+              try:
+                  started = time.monotonic()
+                  with socket.create_connection((host, 443), timeout=12) as sock:
+                      print('TCP OK; seconds:', round(time.monotonic()-started, 2), flush=True)
+                      with ssl.create_default_context().wrap_socket(sock, server_hostname=host) as secure:
+                          print('TLS OK:', secure.version(), flush=True)
+              except OSError as exc:
+                  print('TCP/TLS failure:', type(exc).__name__, flush=True)
+          key = os.environ.get('DATA_GOV_API_KEY')
+          if not key:
+              raise SystemExit('Secret is missing')
+          base = 'https://api.data.gov.in/resource/9ef84268-d588-465a-a308-a864a43d0070'
+          query = urlencode({'api-key':key,'format':'json','limit':1,'offset':0,'filters[state.keyword]':'Gujarat'})
+          started = time.monotonic()
+          try:
+              with urlopen(Request(base+'?'+query, headers={'Accept':'application/json'}), timeout=25) as res:
+                  value = json.load(res)
+                  records = value.get('records', [])
+                  print('HTTP:', res.status, 'Records:', len(records), 'Total:', value.get('total'), 'Seconds:', round(time.monotonic()-started, 2), flush=True)
+                  if not records or any(str(r.get('state','')).casefold() != 'gujarat' for r in records):
+                      raise SystemExit('API returned no validated Gujarat record')
+          except HTTPError as exc:
+              raise SystemExit('HTTP error code: '+str(exc.code)) from None
+          except URLError as exc:
+              raise SystemExit('Request failed: '+type(exc.reason).__name__) from None
+          except (TimeoutError, ValueError, OSError) as exc:
+              raise SystemExit('Request failed: '+type(exc).__name__) from None
+          PY
