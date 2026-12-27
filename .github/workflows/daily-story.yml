@@ -1,26 +1,13 @@
-name: Khedut Nagar market-price Stories
+name: Khedut Nagar market-price images ZIP
 on:
-  schedule:
-    # 07:00 IST = 01:30 UTC; scheduled GitHub jobs may start a little late.
-    - cron: '30 1 * * *'
   workflow_dispatch:
-    inputs:
-      demo:
-        description: 'Render historical demo only (never posts)'
-        type: boolean
-        default: true
-      publish:
-        description: 'Publish to @khedut_nagar? Keep false until a live preview is verified.'
-        type: boolean
-        default: false
 permissions:
-  contents: write
+  contents: read
 concurrency:
-  group: khedut-nagar-story
+  group: khedut-nagar-image-generation
   cancel-in-progress: false
 jobs:
-  stories:
-    if: ${{ github.event_name == 'workflow_dispatch' || vars.DATA_FETCH_ENABLED == 'true' }}
+  images:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -31,7 +18,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Install renderer
+      - name: Install image renderer
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y inkscape fonts-noto-core
@@ -39,36 +26,14 @@ jobs:
           fc-match 'Noto Sans Gujarati'
       - name: Unit tests
         run: python -m unittest discover -s tests
-      - name: Render historical demo (no posting)
-        if: ${{ github.event_name == 'workflow_dispatch' && inputs.demo == true }}
-        run: python build_stories.py --fixture --fixture-count 3 --out output
       - name: Fetch official data and render images
-        if: ${{ github.event_name != 'workflow_dispatch' || inputs.demo != true }}
         env:
           DATA_GOV_API_KEY: ${{ secrets.DATA_GOV_API_KEY }}
         run: python build_stories.py --out output
-      - name: Upload preview artifacts
+      - name: Upload image ZIP
         uses: actions/upload-artifact@v4
         with:
           name: khedut-nagar-stories
-          path: |
-            output/*.jpg
-            output/manifest.json
+          path: output/*.jpg
+          if-no-files-found: error
           retention-days: 7
-      - name: Validate publishing plan (no external publication)
-        if: ${{ github.event_name != 'workflow_dispatch' || inputs.demo != true }}
-        env:
-          MAX_STORIES: ${{ vars.MAX_STORIES || '40' }}
-        run: python publish_stories.py --limit "$MAX_STORIES"
-      - name: Publish Stories on Instagram
-        if: ${{ (github.event_name == 'schedule' && vars.AUTO_PUBLISH_ENABLED == 'true') || (github.event_name == 'workflow_dispatch' && inputs.demo != true && inputs.publish == true) }}
-        env:
-          META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
-          META_IG_USER_ID: ${{ secrets.META_IG_USER_ID }}
-          META_GRAPH_API_VERSION: ${{ vars.META_GRAPH_API_VERSION }}
-          MAX_STORIES: ${{ vars.MAX_STORIES || '40' }}
-          REPOSITORY_PRIVATE: ${{ github.event.repository.private }}
-        run: |
-          git config user.name "Khedut Nagar Automation"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          python publish_stories.py --limit "$MAX_STORIES" --live
