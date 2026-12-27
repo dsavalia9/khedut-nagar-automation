@@ -8,52 +8,42 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Locate connection failure (credentials never printed)
+      - name: Test supported HTTP client and response timings
         env:
           DATA_GOV_API_KEY: ${{ secrets.DATA_GOV_API_KEY }}
         shell: bash
         run: |
           python3 - <<'PY'
-          import json, os, socket, ssl, time
-          from urllib.error import HTTPError, URLError
+          import json, os, subprocess, tempfile
+          from pathlib import Path
           from urllib.parse import urlencode
-          from urllib.request import Request, urlopen, getproxies
-          hosts = ('www.data.gov.in', 'api.data.gov.in')
-          print('HTTPS proxy configured:', bool(getproxies().get('https')), flush=True)
-          for host in hosts:
-              print('Host:', host, flush=True)
-              started = time.monotonic()
-              try:
-                  entries = socket.getaddrinfo(host, 443, type=socket.SOCK_STREAM)
-                  print('DNS OK; families:', sorted({str(e[0].name) for e in entries}), 'seconds:', round(time.monotonic()-started, 2), flush=True)
-              except OSError as exc:
-                  print('DNS failure:', type(exc).__name__, flush=True)
-                  continue
-              try:
-                  started = time.monotonic()
-                  with socket.create_connection((host, 443), timeout=12) as sock:
-                      print('TCP OK; seconds:', round(time.monotonic()-started, 2), flush=True)
-                      with ssl.create_default_context().wrap_socket(sock, server_hostname=host) as secure:
-                          print('TLS OK:', secure.version(), flush=True)
-              except OSError as exc:
-                  print('TCP/TLS failure:', type(exc).__name__, flush=True)
           key = os.environ.get('DATA_GOV_API_KEY')
           if not key:
-              raise SystemExit('Secret is missing')
+              raise SystemExit('Secret missing')
           base = 'https://api.data.gov.in/resource/9ef84268-d588-465a-a308-a864a43d0070'
           query = urlencode({'api-key':key,'format':'json','limit':1,'offset':0,'filters[state.keyword]':'Gujarat'})
-          started = time.monotonic()
-          try:
-              with urlopen(Request(base+'?'+query, headers={'Accept':'application/json'}), timeout=25) as res:
-                  value = json.load(res)
-                  records = value.get('records', [])
-                  print('HTTP:', res.status, 'Records:', len(records), 'Total:', value.get('total'), 'Seconds:', round(time.monotonic()-started, 2), flush=True)
-                  if not records or any(str(r.get('state','')).casefold() != 'gujarat' for r in records):
-                      raise SystemExit('API returned no validated Gujarat record')
-          except HTTPError as exc:
-              raise SystemExit('HTTP error code: '+str(exc.code)) from None
-          except URLError as exc:
-              raise SystemExit('Request failed: '+type(exc.reason).__name__) from None
-          except (TimeoutError, ValueError, OSError) as exc:
-              raise SystemExit('Request failed: '+type(exc).__name__) from None
+          version = subprocess.check_output(['curl','--version'], text=True)
+          print(version.splitlines()[0], flush=True)
+          if 'HTTP2' not in version:
+              raise SystemExit('Runner curl lacks HTTP/2 support')
+          with tempfile.TemporaryDirectory() as d:
+              response = Path(d) / 'response.json'
+              # Curl reads the secret URL from standard input; it never appears in arguments or logs.
+              cfg = 'url = "'+base+'?'+query+'"\n'
+              result = subprocess.run(['curl','--config','-','--http2','--connect-timeout','15','--max-time','100', '--silent','--show-error','--header','Accept: application/json','--user-agent','KhedutNagarMarketPrices/1.0','--output',str(response),'--write-out','status=%{http_code} protocol=%{http_version} connect=%{time_connect} tls=%{time_appconnect} first_byte=%{time_starttransfer} total=%{time_total}'], input=cfg, text=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+              print(result.stdout, flush=True)
+              print('curl exit code:',result.returncode,flush=True)
+              if result.returncode != 0:
+                  raise SystemExit('HTTP request did not complete; do not publish')
+              if not result.stdout.startswith('status=200 '):
+                  raise SystemExit('API returned non-200 status')
+              try:
+                  data = json.loads(response.read_text())
+                  rows = data.get('records', [])
+                  print('Records:',len(rows),'total:',data.get('total'),flush=True)
+                  required = {'state','market','commodity','variety','arrival_date','min_price','max_price','modal_price'}
+                  if not rows or any(str(r.get('state','')).casefold() != 'gujarat' or not required <= r.keys() for r in rows):
+                      raise SystemExit('No valid Gujarat records')
+              except (ValueError, OSError):
+                  raise SystemExit('API response was not valid JSON') from None
           PY
