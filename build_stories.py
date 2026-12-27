@@ -1,11 +1,9 @@
 """Build one branded, dated Story per crop/page; no publishing is performed here."""
 from __future__ import annotations
-import argparse, collections, datetime as dt, hashlib, json, os, re, subprocess, sys
+import argparse, collections, datetime as dt, hashlib, json, os, re, subprocess, sys, tempfile
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
-from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
-from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
 from PIL import Image
 
@@ -18,15 +16,34 @@ CROPS = {
 PRIORITY = ["કપાસ","મગફળી","ઘઉં","ચણા","જીરું","એરંડા","તલ","રાયડો","સોયાબીન","મગ","અડદ","તુવેર","બાજરી","જુવાર","મકાઈ","ડાંગર","વરિયાળી","ઈસબગુલ","ધાણા","ગવાર બીજ","ડુંગળી","બટાકા","લસણ","લીલાં મરચાં","ટામેટાં","ભીંડા","રીંગણ","કેળાં","દાડમ","પપૈયાં"]
 
 def get_json(url):
-    try:
-        with urlopen(Request(url, headers={"Accept":"application/json"}), timeout=60) as res:
-            return json.load(res)
-    except HTTPError as exc:
-        raise RuntimeError(f"Government data API returned HTTP {exc.code}; check API key and service status.") from None
-    except URLError as exc:
-        raise RuntimeError(f"Government data API connection failed ({type(exc.reason).__name__}); no prices published.") from None
-    except (TimeoutError, ValueError) as exc:
-        raise RuntimeError(f"Government data API unavailable or invalid response ({type(exc).__name__}); no prices published.") from None
+    # The official endpoint succeeded from GitHub with curl, while urllib timed out.
+    # Send the secret URL over stdin, never in process arguments or diagnostic logs.
+    if not url.startswith(API + "?") or any(c in url for c in '\r\n"'):
+        raise RuntimeError("Unexpected government API URL; refusing request.")
+    with tempfile.TemporaryDirectory() as tmp:
+        response = Path(tmp) / "response.json"
+        cmd = ["curl", "--config", "-", "--http2", "--proto", "=https",
+               "--connect-timeout", "15", "--max-time", "100", "--silent", "--show-error",
+               "--header", "Accept: application/json", "--user-agent", "KhedutNagarMarketPrices/1.0",
+               "--output", str(response), "--write-out", "%{http_code}"]
+        try:
+            result = subprocess.run(cmd, input=f'url = "{url}"\n', text=True,
+                                    stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=110)
+        except (OSError, subprocess.TimeoutExpired):
+            raise RuntimeError("Government API client unavailable or timed out; no prices published.") from None
+        if result.returncode:
+            raise RuntimeError(f"Government API request failed (curl exit {result.returncode}); no prices published.")
+        status = result.stdout.strip()
+        if status != "200":
+            code = status if re.fullmatch(r"[0-9]{3}", status) else "unknown"
+            raise RuntimeError(f"Government API HTTP {code}; no prices published.")
+        try:
+            data = json.loads(response.read_text(encoding="utf-8"))
+            if not isinstance(data, dict): raise ValueError()
+            return data
+        except (OSError, ValueError):
+            raise RuntimeError("Government API response was not a JSON object; no prices published.") from None
+
 
 def fetch(key):
     rows = []
