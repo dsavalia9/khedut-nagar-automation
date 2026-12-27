@@ -1,5 +1,8 @@
 name: Khedut Nagar market-price images ZIP
 on:
+  schedule:
+    # 12:00 IST = 06:30 UTC, every day.
+    - cron: '30 6 * * *'
   workflow_dispatch:
 permissions:
   contents: read
@@ -30,10 +33,13 @@ jobs:
         env:
           DATA_GOV_API_KEY: ${{ secrets.DATA_GOV_API_KEY }}
         run: python build_stories.py --out output
+      - name: Set ZIP generation date (IST)
+        id: zip_date
+        run: echo "date=$(TZ=Asia/Kolkata date +%F)" >> "$GITHUB_OUTPUT"
       - name: Upload image ZIP
         uses: actions/upload-artifact@v4
         with:
-          name: khedut-nagar-stories
+          name: khedut-nagar-stories-created-${{ steps.zip_date.outputs.date }}
           path: output/*.jpg
           if-no-files-found: error
           retention-days: 7
