@@ -44,7 +44,6 @@ def get_json(url):
         except (OSError, ValueError):
             raise RuntimeError("Government API response was not a JSON object; no prices published.") from None
 
-
 def fetch(key):
     rows = []
     offset, limit = 0, 100
@@ -78,6 +77,20 @@ def clean(s):
 def rupee(p):
     return f"{p/Decimal(5):,.2f}".rstrip("0").rstrip(".") if (p/Decimal(5))%1 else f"{int(p/Decimal(5)):,}"
 
+def market_key(market):
+    """Normalize equivalent source yard names, preserving genuine sub-yards."""
+    key = market.casefold()
+    key = re.sub(r"^(?:the )?agricultural produce market committee[\s-]*", "", key)
+    key = re.sub(r"^apmc\s+|\s+apmc$", "", key)
+    key = re.sub(r"[^a-z0-9]+", "", key)
+    return {"junagarh":"junagadh"}.get(key,key)
+
+YARD_PRIORITY = {
+    "મગફળી": ["rajkot","gondal","amreli","jasdan","jamjodhpur","deesa","junagadh","jamnagar"],
+    "કપાસ": ["rajkot","amreli","jamnagar","gondal","jasdan","babra","botad","jetpur","junagadh"],
+}
+DEFAULT_YARDS = ["rajkot","gondal","amreli","jamnagar","junagadh","deesa","unjha"]
+
 def pages_from_records(records, today=None, max_age=7):
     today = today or dt.datetime.now(ZoneInfo("Asia/Kolkata")).date()
     seen = {}
@@ -92,34 +105,53 @@ def pages_from_records(records, today=None, max_age=7):
             prices = [Decimal(clean(item[k])) for k in ("min_price","max_price","modal_price")]
             if not all(p.is_finite() and Decimal(0)<p<=Decimal(10000000) for p in prices): raise ValueError()
             if not prices[0]<=prices[2]<=prices[1]: raise ValueError()
-            key = (date,crop,market,variety,grade)
-            val = tuple(prices)
-            if key in seen and seen[key] != val:
+            key = (date,crop.casefold(),market_key(market),variety.casefold(),grade.casefold())
+            val = (crop,market,variety,grade,tuple(prices))
+            if key in seen and seen[key][4] != val[4]:
                 raise RuntimeError(f"Conflicting source rows for {crop}, {market}, {variety}; inspect manually.")
             seen[key]=val
         except (ValueError, KeyError, InvalidOperation): invalid+=1
     if not seen: raise RuntimeError("No fresh valid price observations; do not publish.")
-    # Select the latest *official reporting date* in Gujarat, never mix days.
-    day=max(k[0] for k in seen)
-    by_crop=collections.defaultdict(list)
-    for (date,crop,market,variety,grade),prices in seen.items():
-        if date!=day: continue
-        # In report, preserve grade when it is meaningful.
+    # Retain the latest reported date per crop and yard, not one date statewide.
+    # Never mix dated prices on a page, and never make up an absent yard.
+    latest = {}
+    for date,crop,market,variety,grade in seen:
+        latest[crop,market] = max(date,latest.get((crop,market),date))
+    by_crop_day=collections.defaultdict(list)
+    for (date,crop_key,market_id,variety_key,grade_key),(crop,market,variety,grade,prices) in seen.items():
+        if date != latest[crop_key,market_id]: continue
         label = variety + (f" · {grade}" if grade and grade.lower() not in {"other","na","-","not applicable"} else "")
-        by_crop[crop].append(dict(market=market,variety=label,minimum=rupee(prices[0]),maximum=rupee(prices[1]),modal=rupee(prices[2])))
-    groups=sorted(by_crop.items(),key=lambda pair:(PRIORITY.index(CROPS.get(pair[0].casefold())) if CROPS.get(pair[0].casefold()) in PRIORITY else 999,pair[0].casefold()))
+        by_crop_day[crop_key,date].append(dict(market=market,variety=label,minimum=rupee(prices[0]),maximum=rupee(prices[1]),modal=rupee(prices[2]),original_crop=crop))
+    def group_order(pair):
+        crop,date = pair[0]
+        name = CROPS.get(crop,crop)
+        return (PRIORITY.index(name) if name in PRIORITY else 999, crop, -date.toordinal())
     pages=[]
-    for crop,rows in groups:
-        name=CROPS.get(crop.casefold(),crop)
-        slug=re.sub(r"[^a-z0-9]+","-",crop.lower()).strip("-")[:48] or "crop"
-        rows.sort(key=lambda r:(r["market"].casefold(),r["variety"].casefold()))
+    for (crop_key,day),rows in sorted(by_crop_day.items(),key=group_order):
+        crop=rows[0]["original_crop"]
+        name=CROPS.get(crop_key,crop)
+        slug=re.sub(r"[^a-z0-9]+","-",crop_key).strip("-")[:48] or "crop"
+        order=YARD_PRIORITY.get(name, DEFAULT_YARDS)
+        def yard_order(row):
+            key=market_key(row["market"])
+            return (order.index(key) if key in order else 999, key, row["variety"].casefold())
+        rows.sort(key=yard_order)
+        # Put one variety from each available yard ahead of additional varieties.
+        by_yard=collections.defaultdict(list)
+        for row in rows: by_yard[market_key(row["market"])].append(row)
+        rows=[yard[i] for i in range(max(map(len,by_yard.values()))) for yard in by_yard.values() if i<len(yard)]
+        for row in rows: row.pop("original_crop")
         count=(len(rows)+5)//6
         for i in range(count):
-            page=dict(name=name,crop=crop,rows=rows[i*6:i*6+6],date=day.isoformat(),part=i+1,pages=count,sourceLabel="સ્રોત: AGMARKNET · data.gov.in (ભારત સરકાર)")
-            page["filename"]=f"{slug}-{hashlib.sha256(crop.encode()).hexdigest()[:6]}-{day}-p{i+1:03}"
+            page=dict(name=name,crop=crop,rows=rows[i*6:i*6+6],date=day.isoformat(),part=i+1,pages=count,historical=day<today,sourceLabel="સ્રોત: AGMARKNET · data.gov.in (ભારત સરકાર)")
+            page["filename"]=f"{slug}-{hashlib.sha256(crop_key.encode()).hexdigest()[:6]}-{day}-p{i+1:03}"
             pages.append(page)
-    pages.sort(key=lambda p:p["part"])
-    print(f"Date {day}, {len(by_crop)} crops, {sum(len(p['rows']) for p in pages)} observations, {len(pages)} Story pages, {invalid} rejected rows.")
+    for name,expected in YARD_PRIORITY.items():
+        found={market_key(r["market"]) for p in pages if p["name"]==name and p["date"]==today.isoformat() for r in p["rows"]}
+        missing=[yard for yard in expected if yard not in found]
+        if missing: print(f"Today's {name} reporting coverage: {', '.join(missing)} not returned by source; no invented prices.")
+    dates=sorted({p["date"] for p in pages})
+    print(f"Reporting dates {', '.join(dates)}, {len({p['crop'].casefold() for p in pages})} crops, {sum(len(p['rows']) for p in pages)} observations, {len(pages)} Story pages, {invalid} rejected rows.")
     return pages
 
 def fixture_pages():
