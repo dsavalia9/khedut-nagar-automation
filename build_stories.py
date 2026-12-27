@@ -23,14 +23,16 @@ def get_json(url):
             return json.load(res)
     except HTTPError as exc:
         raise RuntimeError(f"Government data API returned HTTP {exc.code}; check API key and service status.") from None
-    except (URLError, TimeoutError, ValueError) as exc:
-        raise RuntimeError("Government data API unavailable or invalid response; no prices published.") from None
+    except URLError as exc:
+        raise RuntimeError(f"Government data API connection failed ({type(exc.reason).__name__}); no prices published.") from None
+    except (TimeoutError, ValueError) as exc:
+        raise RuntimeError(f"Government data API unavailable or invalid response ({type(exc).__name__}); no prices published.") from None
 
 def fetch(key):
     rows = []
-    offset, limit = 0, 1000
+    offset, limit = 0, 100
     while True:
-        q = urlencode({"api-key":key,"format":"json","filters[state]":"Gujarat","offset":offset,"limit":limit})
+        q = urlencode({"api-key":key,"format":"json","filters[state.keyword]":"Gujarat","offset":offset,"limit":limit})
         response = get_json(API+"?"+q)
         chunk = response.get("records")
         if not isinstance(chunk, list):
