@@ -1,0 +1,137 @@
+"""Build one branded, dated Story per crop/page; no publishing is performed here."""
+from __future__ import annotations
+import argparse, collections, datetime as dt, hashlib, json, os, re, subprocess, sys
+from decimal import Decimal, InvalidOperation
+from pathlib import Path
+from urllib.error import HTTPError, URLError
+from urllib.parse import urlencode
+from urllib.request import Request, urlopen
+from zoneinfo import ZoneInfo
+from PIL import Image
+
+ROOT = Path(__file__).resolve().parent
+RESOURCE = "9ef84268-d588-465a-a308-a864a43d0070"
+API = f"https://api.data.gov.in/resource/{RESOURCE}"
+CROPS = {
+"cotton":"કપાસ","groundnut":"મગફળી","wheat":"ઘઉં","bengal gram(gram)(whole)":"ચણા","bengal gram(gram)":"ચણા","chickpea":"ચણા","cummin seed(jeera)":"જીરું","cumin":"જીરું","castor seed":"એરંડા","sesamum(sesame,gingelly,til)":"તલ","soyabean":"સોયાબીન","soybean":"સોયાબીન","bajra(pearl millet/cumbu)":"બાજરી","bajra":"બાજરી","onion":"ડુંગળી","potato":"બટાકા","corriander seed":"ધાણા","coriander seed":"ધાણા","green gram(moong)(whole)":"મગ","red gram/arhar/tur(whole)":"તુવેર","black gram(urd beans)(whole)":"અડદ","mustard":"રાયડો","maize":"મકાઈ","jowar(sorghum)":"જુવાર","paddy(common)":"ડાંગર","paddy(dhan)(common)":"ડાંગર","paddy(dhan)(basmati)":"બાસમતી ડાંગર","tomato":"ટામેટાં","garlic":"લસણ","guar seed(cluster beans seed)":"ગવાર બીજ","isabgul(psyllium)":"ઈસબગુલ","barley (jau)":"જવ","ragi (finger millet)":"નાગલી","lentil (masur)(whole)":"મસૂર","moth dal":"મઠ","cowpea (veg)":"ચોળા","field pea":"વટાણા","sunflower":"સૂર્યમુખી","linseed":"અળસી","safflower":"કુસુમ","sugarcane":"શેરડી","tobacco":"તમાકુ","fennel":"વરિયાળી","fennel seed":"વરિયાળી","ajwan":"અજમો","ajwain":"અજમો","methi seeds":"મેથી","dry chillies":"સૂકાં મરચાં","green chilli":"લીલાં મરચાં","turmeric":"હળદર","ginger(dry)":"સૂકું આદુ","ginger(green)":"આદુ","brinjal":"રીંગણ","bhindi(ladies finger)":"ભીંડા","bottle gourd":"દૂધી","bitter gourd":"કારેલાં","ridgeguard(tori)":"તુરીયા","pumpkin":"કોળું","cucumber(kheera)":"કાકડી","pointed gourd (parval)":"પરવળ","cabbage":"કોબીજ","cauliflower":"ફૂલકોબી","carrot":"ગાજર","raddish":"મૂળા","radish":"મૂળા","beetroot":"બીટ","sweet potato":"શક્કરિયાં","yam":"રતાળુ","peas wet":"લીલા વટાણા","beans":"ફણસી","drumstick":"સરગવો","spinach":"પાલક","methi(Leaves)".lower():"લીલી મેથી","coriander(leaves)":"લીલા ધાણા","capsicum":"કેપ્સિકમ","mango":"કેરી","banana":"કેળાં","papaya":"પપૈયાં","chikoos(sapota)":"ચીકુ","guava":"જામફળ","pomegranate":"દાડમ","custard apple (sharifa)":"સીતાફળ","dragon fruit":"ડ્રેગન ફ્રૂટ","water melon":"તરબૂચ","watermelon":"તરબૂચ","mousambi(sweet lime)":"મોસંબી","orange":"સંતરાં","lemon":"લીંબુ","grapes":"દ્રાક્ષ","date palm":"ખારેક","ber(zizyphus/borehannu)":"બોર","amla(nelli kai)":"આંબળાં","coconut":"નાળિયેર","anwala":"આંબળાં","muskmelon":"ટેટી","jack fruit":"ફણસ","strawberry":"સ્ટ્રોબેરી","rose(local)":"ગુલાબ","marigold(calcutta)":"ગલગોટા","marigold(loose)":"ગલગોટા","green fodder":"લીલો ઘાસચારો"
+}
+PRIORITY = ["કપાસ","મગફળી","ઘઉં","ચણા","જીરું","એરંડા","તલ","રાયડો","સોયાબીન","મગ","અડદ","તુવેર","બાજરી","જુવાર","મકાઈ","ડાંગર","વરિયાળી","ઈસબગુલ","ધાણા","ગવાર બીજ","ડુંગળી","બટાકા","લસણ","લીલાં મરચાં","ટામેટાં","ભીંડા","રીંગણ","કેળાં","દાડમ","પપૈયાં"]
+
+def get_json(url):
+    try:
+        with urlopen(Request(url, headers={"Accept":"application/json"}), timeout=60) as res:
+            return json.load(res)
+    except HTTPError as exc:
+        raise RuntimeError(f"Government data API returned HTTP {exc.code}; check API key and service status.") from None
+    except (URLError, TimeoutError, ValueError) as exc:
+        raise RuntimeError("Government data API unavailable or invalid response; no prices published.") from None
+
+def fetch(key):
+    rows = []
+    offset, limit = 0, 1000
+    while True:
+        q = urlencode({"api-key":key,"format":"json","filters[state]":"Gujarat","offset":offset,"limit":limit})
+        response = get_json(API+"?"+q)
+        chunk = response.get("records")
+        if not isinstance(chunk, list):
+            raise RuntimeError("Response did not contain a records array.")
+        if not chunk:
+            if offset == 0: raise RuntimeError("No official Gujarat prices returned.")
+            if int(response.get("total",offset)) > offset: raise RuntimeError("Incomplete pagination.")
+            break
+        rows.extend(chunk)
+        offset += len(chunk)
+        if "total" not in response: raise RuntimeError("Missing total; cannot verify completeness.")
+        total = int(response["total"])
+        if offset >= total: break
+        if offset > 100000: raise RuntimeError("Unexpectedly large report; inspect before publication.")
+    return rows
+
+def parse_date(s):
+    for f in ("%d/%m/%Y","%d-%m-%Y","%Y-%m-%d","%d-%b-%Y"):
+        try: return dt.datetime.strptime(str(s).strip(),f).date()
+        except ValueError: pass
+    raise ValueError("Invalid source date")
+
+def clean(s):
+    return re.sub(r"\s+"," ",str(s or "")).strip()
+
+def rupee(p):
+    return f"{p/Decimal(5):,.2f}".rstrip("0").rstrip(".") if (p/Decimal(5))%1 else f"{int(p/Decimal(5)):,}"
+
+def pages_from_records(records, today=None, max_age=7):
+    today = today or dt.datetime.now(ZoneInfo("Asia/Kolkata")).date()
+    seen = {}
+    invalid = 0
+    for item in records:
+        try:
+            if clean(item.get("state")).lower()!="gujarat": raise ValueError()
+            date = parse_date(item["arrival_date"])
+            if date > today or (today-date).days>max_age: raise ValueError()
+            crop, market, variety, grade = [clean(item.get(x)) for x in ("commodity","market","variety","grade")]
+            if not crop or not market or not variety: raise ValueError()
+            prices = [Decimal(clean(item[k])) for k in ("min_price","max_price","modal_price")]
+            if not all(p.is_finite() and Decimal(0)<p<=Decimal(10000000) for p in prices): raise ValueError()
+            if not prices[0]<=prices[2]<=prices[1]: raise ValueError()
+            key = (date,crop,market,variety,grade)
+            val = tuple(prices)
+            if key in seen and seen[key] != val:
+                raise RuntimeError(f"Conflicting source rows for {crop}, {market}, {variety}; inspect manually.")
+            seen[key]=val
+        except (ValueError, KeyError, InvalidOperation): invalid+=1
+    if not seen: raise RuntimeError("No fresh valid price observations; do not publish.")
+    # Select the latest *official reporting date* in Gujarat, never mix days.
+    day=max(k[0] for k in seen)
+    by_crop=collections.defaultdict(list)
+    for (date,crop,market,variety,grade),prices in seen.items():
+        if date!=day: continue
+        # In report, preserve grade when it is meaningful.
+        label = variety + (f" · {grade}" if grade and grade.lower() not in {"other","na","-","not applicable"} else "")
+        by_crop[crop].append(dict(market=market,variety=label,minimum=rupee(prices[0]),maximum=rupee(prices[1]),modal=rupee(prices[2])))
+    groups=sorted(by_crop.items(),key=lambda pair:(PRIORITY.index(CROPS.get(pair[0].casefold())) if CROPS.get(pair[0].casefold()) in PRIORITY else 999,pair[0].casefold()))
+    pages=[]
+    for crop,rows in groups:
+        name=CROPS.get(crop.casefold(),crop)
+        slug=re.sub(r"[^a-z0-9]+","-",crop.lower()).strip("-")[:48] or "crop"
+        rows.sort(key=lambda r:(r["market"].casefold(),r["variety"].casefold()))
+        count=(len(rows)+5)//6
+        for i in range(count):
+            page=dict(name=name,crop=crop,rows=rows[i*6:i*6+6],date=day.isoformat(),part=i+1,pages=count,sourceLabel="સ્રોત: AGMARKNET · data.gov.in (ભારત સરકાર)")
+            page["filename"]=f"{slug}-{hashlib.sha256(crop.encode()).hexdigest()[:6]}-{day}-p{i+1:03}"
+            pages.append(page)
+    pages.sort(key=lambda p:p["part"])
+    print(f"Date {day}, {len(by_crop)} crops, {sum(len(p['rows']) for p in pages)} observations, {len(pages)} Story pages, {invalid} rejected rows.")
+    return pages
+
+def fixture_pages():
+    crops=json.loads((ROOT/"fixtures/approved-25-dec-2026.json").read_text())
+    return [dict(c,date="2026-12-25",part=1,pages=1,filename=f"fixture-{c['slug']}-2026-12-25") for c in crops]
+
+def build(pages,out, fixture=False):
+    out.mkdir(parents=True,exist_ok=True)
+    svg=out/"svg"; svg.mkdir(exist_ok=True)
+    manifest=out/"manifest.json"
+    manifest.write_text(json.dumps({"fixture":fixture,"pages":pages},ensure_ascii=False,indent=2))
+    inputs=out/"render-input.json";inputs.write_text(json.dumps(pages,ensure_ascii=False))
+    subprocess.run(["node",str(ROOT/"render.js"),str(inputs),str(svg)],check=True)
+    for p in pages:
+        fname=p["filename"]
+        png=svg/(fname+".png")
+        subprocess.run(["inkscape",str(svg/(fname+".svg")),"--export-filename="+str(png)],check=True,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+        with Image.open(png) as im:
+            if im.size!=(1080,1920):raise RuntimeError("Story dimensions wrong.")
+            im.convert("RGB").save(out/(fname+".jpg"),quality=92,optimize=True)
+        png.unlink()
+    print(f"Rendered {len(pages)} 1080x1920 JPEG images to {out}.")
+
+if __name__=="__main__":
+    ap=argparse.ArgumentParser();ap.add_argument("--out",type=Path,default=ROOT/"output");ap.add_argument("--fixture",action="store_true");ap.add_argument("--max-age",type=int,default=7);ap.add_argument("--fixture-count",type=int,default=0)
+    args=ap.parse_args()
+    if args.fixture:
+        data=fixture_pages()
+        if args.fixture_count: data=data[:args.fixture_count]
+    else:
+        key=os.environ.get("DATA_GOV_API_KEY")
+        if not key: sys.exit("Missing DATA_GOV_API_KEY; obtain your own data.gov.in API key.")
+        data=pages_from_records(fetch(key),max_age=args.max_age)
+    build(data,args.out,args.fixture)
