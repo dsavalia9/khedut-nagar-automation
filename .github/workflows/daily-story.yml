@@ -42,4 +42,4 @@ jobs:
           name: khedut-nagar-stories-created-${{ steps.zip_date.outputs.date }}
           path: output/*.jpg
           if-no-files-found: error
-          retention-days: 7
+          retention-days: 2
