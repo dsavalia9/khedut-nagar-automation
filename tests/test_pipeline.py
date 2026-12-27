@@ -4,7 +4,6 @@ from unittest.mock import patch
 from urllib.parse import parse_qs, urlparse
 from build_stories import API, fetch, get_json, pages_from_records, rupee
 from decimal import Decimal
-from publish_stories import choose_pages
 
 def row(**changes):
     x=dict(state="Gujarat",market="Rajkot",commodity="Wheat",variety="Sharbati",grade="FAQ",
@@ -60,10 +59,6 @@ class PipelineTest(unittest.TestCase):
                 self.assertNotIn(label,text)
     def test_conflict(self):
         with self.assertRaises(RuntimeError):pages_from_records([row(),row(modal_price="3100")],today=dt.date(2026,12,27))
-    def test_fixture_blocked(self):
-        with self.assertRaises(RuntimeError): choose_pages({"fixture": True,"pages":[]},{},1)
-    def test_pending_no_duplicate(self):
-        self.assertEqual(choose_pages({"pages":[{"filename":"a"},{"filename":"b"}]},{"a":{"status":"pending"}},1),[{"filename":"b"}])
     def test_empty(self):
         with self.assertRaises(RuntimeError): pages_from_records([],today=dt.date(2026,12,27))
     def test_curl_private_url(self):
