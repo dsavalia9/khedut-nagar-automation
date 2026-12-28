@@ -48,46 +48,119 @@ Object.assign(exactVarieties, {
  '147 average':'147 – સરેરાશ','non-faq':'એફએક્યૂ ધોરણ સિવાય','non faq':'એફએક્યૂ ધોરણ સિવાય',
  'tomato':'ટામેટાં','potato':'બટાકા','papaya':'પપૈયાં'
 });
-// Ignore punctuation and spacing in Latin source synonyms, not in Gujarati names.
+// Explicit Gujarati labels for source spellings seen on 28 Dec; no phonetic fallback.
+Object.assign(marketAliases,{
+ 'vadhvan':'વઢવાણ','vadhwan':'વઢવાણ','wadhvan':'વઢવાણ','wadhwan':'વઢવાણ',
+ 'bardoli(kadod)':'બારડોલી (કડોદ)','bhesan':'ભેંસાણ','bodeliu':'બોડેલી','bodeli':'બોડેલી',
+ 'chikli(khorgam)':'ચીખલી (ખોરગામ)','chikhli(khorgam)':'ચીખલી (ખોરગામ)','chikhli':'ચીખલી',
+ 'hadad':'હડાદ','himatnagar':'હિંમતનગર','himatnagar(veg.market himatnagar)':'હિંમતનગર શાકભાજી યાર્ડ',
+ 'himmatnagar(veg.market himatnagar)':'હિંમતનગર શાકભાજી યાર્ડ',
+ 'jasdan(vichhiya)':'જસદણ (વીંછિયા)','jetpur(dist.rajkot)':'જેતપુર (રાજકોટ જિલ્લો)',
+ 'kadi(kadi cotton yard)':'કડી (કપાસ યાર્ડ)','kalediya':'કાલેડિયા','limdi':'લીંબડી',
+ 'mahuva(anaval)':'મહુવા (અનાવલ)','mehsana(jornang)':'મહેસાણા (જોરણંગ)',
+ 'modasa(tintoi)':'મોડાસા (ટીંટોઈ)','modasar':'મોડાસર',
+ 'pardi(motavagachiya)':'પારડી (મોટા વાગાછિયા)','pardi(ugvada)':'પારડી (ઉગવાડા)','pardi(vapi)':'પારડી (વાપી)',
+ 'songadh(badarpada)':'સોનગઢ (બાદરપાડા)','songadh(umrada)':'સોનગઢ (ઉમરદા)',
+ 'talalagir':'તાલાળા (ગીર)','unava':'ઊનાવા','varahi':'વારાહી',
+ 'savarkundla':'સાવરકુંડલા','sawarkundla':'સાવરકુંડલા','savar kundla':'સાવરકુંડલા'
+});
+Object.assign(cropAliases,{
+ 'cowpea(veg)':'લીલી ચોળી','elephant yam(suran)/amorphophallus':'સૂરણ','elephant yam(suran)':'સૂરણ',
+ 'gram raw(chholia)':'લીલા ચણા','ground nut seed':'મગફળીનું બિયારણ','indian beans(seam)':'વાલોળ',
+ 'little gourd(kundru)':'ટીંડોરા','mango(raw-ripe)':'કાચી/પાકી કેરી','millets':'મિલેટ્સ (શ્રી અન્ન)',
+ 'onion green':'લીલી ડુંગળી','pea pod/pea cod/हरी मटर':'વટાણાની શીંગો','pea pod':'વટાણાની શીંગો',
+ 'peas cod':'વટાણાની શીંગો','pegeon pea(arhar fali)':'લીલી તુવેરની શીંગો','pigeon pea(arhar fali)':'લીલી તુવેરની શીંગો',
+ 'rat tail radish(mogari)':'મોગરી','sponge gourd':'ગલકા','surat beans(papadi)':'સુરતી પાપડી',
+ 'turmeric(raw)':'લીલી હળદર','yam(ratalu)':'રતાળુ','capsicum':'શિમલા મરચાં','chilly capsicum':'શિમલા મરચાં',
+ 'drumstick':'સરગવાની શીંગ','spinach':'પાલક','methi':'મેથી','mint(pudina)':'ફુદીનો',
+ 'guaar':'ગવાર','sesame':'તલ'
+});
+Object.assign(exactVarieties,{
+ '777 new ind':'777 ન્યૂ ઇન્ડ','balli/habbu':'બલ્લી/હબ્બુ',
+ 'co-2 (unginned)':'સીઓ-2 (બીજ સહિત)','cotton (unginned)':'બીજ સહિત કપાસ','h.b (unginned)':'એચ.બી. (બીજ સહિત)',
+ 'grade range-3':'ગ્રેડ શ્રેણી-3','hybrid red (cattle feed)':'લાલ સંકર જાત (પશુઆહાર)',
+ 'medium fine':'મધ્યમ બારીક','milbar':'મિલબાર','narma bt cotton':'નરમા બીટી કપાસ',
+ 'nasik':'નાશિક','rajkot t-9':'રાજકોટ ટી-9','seed':'બિયારણ','sesame':'તલ','guaar':'ગવાર',
+ 'shanker 6 (b) 30mm fine':'શંકર-6 (બી), 30 મિમી બારીક','g20':'જી-20',
+ 'a-1, green':'એ-1 લીલા','non-faq':'સામાન્ય ગુણવત્તાના ધોરણ સિવાય','non faq':'સામાન્ય ગુણવત્તાના ધોરણ સિવાય',
+ 'standard':'પ્રમાણભૂત ગુણવત્તા'
+});
+// Normalize Latin punctuation and source spelling variants. Unknown identities are held back.
 const aliasKey=s=>norm(s).replace(/[^a-z0-9]+/g,'');
 const marketByAlias=Object.fromEntries(Object.entries(marketAliases).map(([k,v])=>[aliasKey(k),v]));
 const varietyByAlias=Object.fromEntries(Object.entries(exactVarieties).map(([k,v])=>[aliasKey(k),v]));
 const cropByAlias=Object.fromEntries(Object.entries(cropAliases).map(([k,v])=>[aliasKey(k),v]));
-// Unknown labels are transliterated, not replaced by invented crop/variety identities.
 const letters={a:'એ',b:'બી',c:'સી',d:'ડી',e:'ઈ',f:'એફ',g:'જી',h:'એચ',i:'આઈ',j:'જે',k:'કે',l:'એલ',m:'એમ',n:'એન',o:'ઓ',p:'પી',q:'ક્યૂ',r:'આર',s:'એસ',t:'ટી',u:'યુ',v:'વી',w:'ડબલ્યુ',x:'એક્સ',y:'વાય',z:'ઝેડ'};
-const cons={chh:'છ',kh:'ખ',gh:'ઘ',ch:'ચ',jh:'ઝ',th:'થ',dh:'ધ',ph:'ફ',bh:'ભ',sh:'શ',ng:'ંગ',ny:'ઞ',k:'ક',g:'ગ',c:'ક',j:'જ',t:'ત',d:'દ',n:'ન',p:'પ',b:'બ',m:'મ',y:'ય',r:'ર',l:'લ',v:'વ',w:'વ',s:'સ',h:'હ',f:'ફ',z:'ઝ',q:'ક',x:'ક્સ'};
-const vowels={a:['અ',''],aa:['આ','ા'],ai:['ઐ','ૈ'],au:['ઔ','ૌ'],ee:['ઈ','ી'],ii:['ઈ','ી'],oo:['ઊ','ૂ'],uu:['ઊ','ૂ'],i:['ઇ','િ'],u:['ઉ','ુ'],e:['એ','ે'],o:['ઓ','ો']};
-const keysC=Object.keys(cons).sort((a,b)=>b.length-a.length), keysV=Object.keys(vowels).sort((a,b)=>b.length-a.length);
-function phonetic(w){let a=w.toLowerCase(),out='',i=0;while(i<a.length){const v=keysV.find(k=>a.startsWith(k,i));if(v){out+=vowels[v][0];i+=v.length;continue;}const c=keysC.find(k=>a.startsWith(k,i));if(!c){out+=letters[a[i]]||a[i];i++;continue;}out+=cons[c];i+=c.length;const next=keysV.find(k=>a.startsWith(k,i));if(next){out+=vowels[next][1];i+=next.length;}else if(i<a.length){out+='્';}}return out;}
-function gujaratiFallback(s){return String(s).replace(/[A-Za-z]+/g,w=>/^[A-Z]{1,6}$/.test(w)?Array.from(w.toLowerCase()).map(x=>letters[x]).join(''):phonetic(w));}
-function marketName(s){let k=norm(s);if(exactMarkets[k])return exactMarkets[k];k=k.replace(/^apmc\s+/,'').replace(/\s+apmc$/,'').trim();if(marketAliases[k]||marketByAlias[aliasKey(k)])return marketAliases[k]||marketByAlias[aliasKey(k)];if(/\bveg(?:etable|\.?)\b|veg[.\s,_-]/i.test(k)){let base=k.split(/[\s(,]/)[0];let b=marketAliases[base];if(b)return b+' શાક યાર્ડ';}console.warn('Unmapped market transliterated:',s);return gujaratiFallback(k.replace(/\bmarket\b/gi,' યાર્ડ '));}
-function varietyName(s){return [...new Set(String(s).split(/\s*·\s*/).map(part=>{const k=norm(part);const known=exactVarieties[k]||varietyByAlias[aliasKey(k)]||cropByAlias[aliasKey(k)];if(known)return gujaratiFallback(known);if(/^[A-Za-z]{1,4}[- ]?\d+(?:[-/]\d+)?$/.test(part))return gujaratiFallback(part);console.warn('Unmapped variety/grade transliterated:',part);return gujaratiFallback(part);}))].join(' · ');}
-function cropName(s){const k=norm(s);if(cropAliases[k]||cropByAlias[aliasKey(k)])return cropAliases[k]||cropByAlias[aliasKey(k)];if(/[A-Za-z]/.test(s)){console.warn('Unmapped crop transliterated:',s);return gujaratiFallback(s);}return s;}
+const guj=s=>typeof s==='string'&&/[\u0A80-\u0AFF]/.test(s)&&!/[A-Za-z\u0900-\u097F]/.test(s);
+function codeLabel(s){return String(s).replace(/[A-Za-z]/g,c=>letters[c.toLowerCase()]);}
+function marketName(s){
+ if(guj(s))return s;
+ let k=norm(s);if(exactMarkets[k])return exactMarkets[k];
+ k=k.replace(/^(?:the )?agricultural produce market committee[\s-]*/,'').replace(/^apmc\s+|\s+apmc$/g,'').trim();
+ return marketAliases[k]||marketByAlias[aliasKey(k)]||null;
+}
+function varietyName(s){
+ const result=String(s).split(/\s*·\s*/).map(part=>{
+  if(guj(part))return part;
+  const k=norm(part),known=exactVarieties[k]||varietyByAlias[aliasKey(k)]||cropByAlias[aliasKey(k)];
+  if(known)return codeLabel(known);
+  if(/^[A-Za-z]{1,4}[- ]?\d+(?:[-/]\d+)?$/.test(part))return codeLabel(part);
+  return null;
+ });
+ return result.includes(null)?null:[...new Set(result)].join(' · ');
+}
+function cropName(s){if(guj(s))return s;const k=norm(s);return cropAliases[k]||cropByAlias[aliasKey(k)]||null;}
+const pending=[], groups=new Map();
+for(const c of crops){
+ const name=cropName(c.crop)||cropName(c.name);
+ if(!name){pending.push({reason:'crop',crop:c.crop,date:c.date,rows:c.rows});continue;}
+ const key=JSON.stringify([c.crop||name,c.date]);
+ if(!groups.has(key))groups.set(key,{...c,displayName:name,rows:[]});
+ for(const row of c.rows){
+  const market=marketName(row.market),variety=varietyName(row.variety);
+  if(!market||!variety){pending.push({reason:!market?'market':'variety/grade',crop:c.crop||name,date:c.date,row});continue;}
+  groups.get(key).rows.push({...row,displayMarket:market,displayVariety:variety});
+ }
+}
+const verifiedPages=[];
+for(const c of groups.values()){
+ const count=Math.ceil(c.rows.length/12);
+ for(let i=0;i<count;i++){
+  const stem=c.filename.replace(/-p[0-9]+$/,'');
+  const filename=/-p[0-9]+$/.test(c.filename)?stem+'-p'+String(i+1).padStart(3,'0'):c.filename;
+  verifiedPages.push({...c,filename,part:i+1,pages:count,rows:c.rows.slice(i*12,(i+1)*12)});
+ }
+}
+for(const entry of pending)console.warn('Gujarati review required; not rendered:',JSON.stringify(entry));
+fs.writeFileSync(path.join(outputDir,'review-required.json'),JSON.stringify(pending,null,2));
+console.log('Gujarati review: '+pending.length+' unmapped entries held back; '+verifiedPages.length+' verified Story pages.');
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 const txt=(x,y,s,size,fill,weight='normal',anchor='start',font='Noto Sans Gujarati')=>`<text x="${x}" y="${y}" font-family="${font}" font-size="${size}" font-weight="${weight}" text-anchor="${anchor}" fill="${fill}">${esc(s)}</text>`;
-const cropTitles={'કોળું':'કોળાના','જીરું':'જીરાના','ઘઉં':'ઘઉંના','ટામેટાં':'ટામેટાંના','બટાકા':'બટાકાના','એરંડા':'એરંડાના','ધાણા':'ધાણાના'};
-for(const [j,c] of crops.entries()){
- const rows=c.rows;if(!rows.length||rows.length>6)throw Error('Invalid page size');
- const height=90+rows.length*115, bottom=576+height, noteY=bottom+59;
- const name=cropName(cropAliases[norm(c.crop)]||cropByAlias[aliasKey(c.crop)]||c.name); const title=(cropTitles[name]||name+'ના')+' બજારભાવ'; const tt=title.length>28?53:title.length>23?62:73;
+const cropTitles={'મગફળીનું બિયારણ':'મગફળીના બિયારણના','મિલેટ્સ (શ્રી અન્ન)':'મિલેટ્સ (શ્રી અન્ન)ના','લીલી તુવેરની શીંગો':'લીલી તુવેરની શીંગોના','વટાણાની શીંગો':'વટાણાની શીંગોના','સરગવાની શીંગ':'સરગવાની શીંગના','કોળું':'કોળાના','જીરું':'જીરાના','ઘઉં':'ઘઉંના','ટામેટાં':'ટામેટાંના','બટાકા':'બટાકાના','એરંડા':'એરંડાના','ધાણા':'ધાણાના'};
+for(const c of verifiedPages){
+ const rows=c.rows;if(!rows.length||rows.length>12)throw Error('Invalid page size');
+ const dense=rows.length>6;
+ const tableY=dense?430:576, headerH=dense?70:90, rowH=dense?Math.min(108,Math.floor(1020/rows.length)):115;
+ const height=headerH+rows.length*rowH, bottom=tableY+height, noteY=bottom+(dense?38:59);
+ const name=c.displayName; const title=(cropTitles[name]||name+'ના')+' બજારભાવ'; const tt=title.length>28?53:title.length>23?62:73;
  const dateWords=['જાન્યુઆરી','ફેબ્રુઆરી','માર્ચ','એપ્રિલ','મે','જૂન','જુલાઈ','ઑગસ્ટ','સપ્ટેમ્બર','ઑક્ટોબર','નવેમ્બર','ડિસેમ્બર']; const [yyyy,mm,dd]=c.date.split('-');const dateLabel=`${Number(dd)} ${dateWords[Number(mm)-1]} ${yyyy}`;const pageLabel=[c.historical?'છેલ્લે ઉપલબ્ધ ભાવ':'',c.pages>1?`ભાગ ${c.part}/${c.pages}`:''].filter(Boolean).join(' · ');
  const s=`<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1080" height="1920" viewBox="0 0 1080 1920">
-<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1C5337"/><stop offset="1" stop-color="#0A2A21"/></linearGradient><clipPath id="logo"><circle cx="144" cy="302" r="72"/></clipPath><clipPath id="table"><rect x="68" y="576" width="944" height="${height}" rx="28"/></clipPath></defs>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1C5337"/><stop offset="1" stop-color="#0A2A21"/></linearGradient><clipPath id="logo"><circle cx="144" cy="${dense?235:302}" r="${dense?56:72}"/></clipPath><clipPath id="table"><rect x="68" y="${tableY}" width="944" height="${height}" rx="28"/></clipPath></defs>
 <rect width="1080" height="1920" fill="url(#bg)"/><circle cx="1120" cy="90" r="400" fill="none" stroke="#92A76B" opacity=".20" stroke-width="2"/><circle cx="1120" cy="90" r="450" fill="none" stroke="#92A76B" opacity=".13" stroke-width="2"/><circle cx="1120" cy="90" r="500" fill="none" stroke="#92A76B" opacity=".08" stroke-width="2"/>
-<circle cx="144" cy="302" r="76" fill="#EBC66A"/><image x="72" y="230" width="144" height="144" xlink:href="data:image/png;base64,${logo}" clip-path="url(#logo)"/>
-${txt(246,296,'ખેડૂતનગર',49,'#FFF4D9','bold')}${txt(248,346,'@khedut_nagar',30,'#CDDDBF','normal','start','Noto Sans')}
-${txt(68,485,title,tt,'#FFF4D9','bold')}${pageLabel?txt(1010,411,pageLabel,26,'#EBC66A','bold','end'):''}
-${txt(70,539,'પ્રતિ 20 કિલો (1 મણ)',35,'#D4E3C9')}<rect x="714" y="496" width="298" height="56" fill="#EBC66A" rx="10"/>${txt(863,533,dateLabel,29,'#153C28','bold','middle')}
-<g clip-path="url(#table)"><rect x="68" y="576" width="944" height="${height}" fill="#FFFAEF"/><rect x="68" y="576" width="944" height="90" fill="#D9E6CC"/>
-${txt(97,632,'માર્કેટ યાર્ડ / જાત',28,'#203B2B','bold')}${txt(488,632,'નીચો',30,'#203B2B','bold','middle')}${txt(678,632,'ઊંચો',30,'#203B2B','bold','middle')}${txt(884,632,'પ્રચલિત',30,'#203B2B','bold','middle')}
-${rows.map((r,i)=>{const y=666+i*115;const mk=marketName(r.market);const size=mk.length>=30?20:mk.length>=22?24:mk.length>=18?28:mk.length>=14?32:37;const variety=varietyName(r.variety);const vs=variety.length>32?16:variety.length>25?19:24;return `<rect x="68" y="${y}" width="944" height="115" fill="${i%2?'#F6F4E7':'#FFFAEF'}"/><rect x="778" y="${y+22}" width="213" height="71" rx="12" fill="#E4EED8"/>${`<svg x="96" y="${y+12}" width="345" height="49" viewBox="0 0 345 49">${txt(1,36,mk,size,'#203B2B','bold')}</svg>`}${`<svg x="96" y="${y+58}" width="345" height="40" viewBox="0 0 345 40">${txt(1,28,variety,vs,'#637D65')}</svg>`}${txt(488,y+70,'₹'+r.minimum,32,'#344B3C','bold','middle','Noto Sans')}${txt(678,y+70,'₹'+r.maximum,32,'#344B3C','bold','middle','Noto Sans')}${txt(884,y+70,'₹'+r.modal,r.modal.length>6?30:34,'#13562C','bold','middle','Noto Sans')}<line x1="96" y1="${y+114}" x2="987" y2="${y+114}" stroke="#DDE1D1" stroke-width="1"/>`}).join('')}
+<circle cx="144" cy="${dense?235:302}" r="${dense?60:76}" fill="#EBC66A"/><image x="${dense?88:72}" y="${dense?179:230}" width="${dense?112:144}" height="${dense?112:144}" xlink:href="data:image/png;base64,${logo}" clip-path="url(#logo)"/>
+${txt(dense?226:246,dense?230:296,'ખેડૂતનગર',49,'#FFF4D9','bold')}${txt(dense?228:248,dense?269:346,'@khedut_nagar',30,'#CDDDBF','normal','start','Noto Sans')}
+${txt(68,dense?349:485,title,dense?Math.min(tt,58):tt,'#FFF4D9','bold')}${pageLabel?txt(1010,dense?300:411,pageLabel,26,'#EBC66A','bold','end'):''}
+${txt(70,dense?401:539,'પ્રતિ 20 કિલો (1 મણ)',35,'#D4E3C9')}<rect x="714" y="${dense?358:496}" width="298" height="56" fill="#EBC66A" rx="10"/>${txt(863,dense?395:533,dateLabel,29,'#153C28','bold','middle')}
+<g clip-path="url(#table)"><rect x="68" y="${tableY}" width="944" height="${height}" fill="#FFFAEF"/><rect x="68" y="${tableY}" width="944" height="${headerH}" fill="#D9E6CC"/>
+${txt(97,tableY+(dense?46:56),'માર્કેટ યાર્ડ / જાત',28,'#203B2B','bold')}${txt(488,tableY+(dense?46:56),'નીચો',30,'#203B2B','bold','middle')}${txt(678,tableY+(dense?46:56),'ઊંચો',30,'#203B2B','bold','middle')}${txt(884,tableY+(dense?46:56),'પ્રચલિત',30,'#203B2B','bold','middle')}
+${rows.map((r,i)=>{const y=tableY+headerH+i*rowH;const mk=r.displayMarket;const size=mk.length>=30?20:mk.length>=22?24:mk.length>=18?28:mk.length>=14?32:37;const variety=r.displayVariety;const vs=variety.length>32?16:variety.length>25?19:24;return `<rect x="68" y="${y}" width="944" height="${rowH}" fill="${i%2?'#F6F4E7':'#FFFAEF'}"/><rect x="778" y="${y+(dense?13:22)}" width="213" height="${dense?rowH-26:71}" rx="12" fill="#E4EED8"/>${`<svg x="96" y="${y+(dense?3:12)}" width="345" height="${dense?40:49}" viewBox="0 0 345 49">${txt(1,36,mk,dense?Math.min(size,34):size,'#203B2B','bold')}</svg>`}${`<svg x="96" y="${y+(dense?40:58)}" width="345" height="${dense?32:40}" viewBox="0 0 345 40">${txt(1,28,variety,dense?Math.min(vs,23):vs,'#637D65')}</svg>`}${txt(488,y+Math.round(rowH*.61),'₹'+r.minimum,32,'#344B3C','bold','middle','Noto Sans')}${txt(678,y+Math.round(rowH*.61),'₹'+r.maximum,32,'#344B3C','bold','middle','Noto Sans')}${txt(884,y+Math.round(rowH*.61),'₹'+r.modal,r.modal.length>6?30:34,'#13562C','bold','middle','Noto Sans')}<line x1="96" y1="${y+rowH-1}" x2="987" y2="${y+rowH-1}" stroke="#DDE1D1" stroke-width="1"/>`}).join('')}
 </g>
 ${txt(73,noteY,c.sourceLabel||'સ્રોત: AGMARKNET (ભારત સરકાર) · agmarknet.gov.in',27,'#D1E0C7')}
-${txt(73,noteY+43,'દર્શાવેલા ભાવ સંબંધિત માર્કેટ યાર્ડના છે.',26,'#B5CCB4')}
-${txt(73,noteY+83,'પાકની જાત અને ગુણવત્તા મુજબ ભાવ બદલાઈ શકે છે.',26,'#B5CCB4')}
-<line x1="72" y1="${noteY+116}" x2="1008" y2="${noteY+116}" stroke="#77916D" stroke-width="1"/>
-${txt(540,noteY+175,'રોજના બજારભાવ માટે ફોલો કરો',37,'#F6D47C','bold','middle')}
-${txt(540,noteY+229,'આપણો ખેડૂત, આપણું નગર.',31,'#D2E2C8','normal','middle')}
+${txt(73,noteY+(dense?34:43),'દર્શાવેલા ભાવ સંબંધિત માર્કેટ યાર્ડના છે.',26,'#B5CCB4')}
+${txt(73,noteY+(dense?66:83),'પાકની જાત અને ગુણવત્તા મુજબ ભાવ બદલાઈ શકે છે.',26,'#B5CCB4')}
+<line x1="72" y1="${noteY+(dense?88:116)}" x2="1008" y2="${noteY+(dense?88:116)}" stroke="#77916D" stroke-width="1"/>
+${txt(540,noteY+(dense?132:175),'રોજના બજારભાવ માટે ફોલો કરો',37,'#F6D47C','bold','middle')}
+${txt(540,noteY+(dense?173:229),'આપણો ખેડૂત, આપણું નગર.',31,'#D2E2C8','normal','middle')}
 </svg>`;
  const file=c.filename;
  if(!/^[a-zA-Z0-9_-]+$/.test(file)) throw Error('Invalid filename');

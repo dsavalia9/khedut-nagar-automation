@@ -91,14 +91,24 @@ YARD_PRIORITY = {
 }
 DEFAULT_YARDS = ["rajkot","gondal","amreli","jamnagar","junagadh","deesa","unjha"]
 
+MAX_ROWS_PER_STORY = 12
+
 def pages_from_records(records, today=None, max_age=7):
     today = today or dt.datetime.now(ZoneInfo("Asia/Kolkata")).date()
     seen = {}
     invalid = 0
+    watched = ("amreli", "savarkundla")
+    def watched_yard(market):
+        k = market_key(clean(market))
+        return next((yard for yard in watched if k.startswith(yard) or (yard == "savarkundla" and k.startswith("sawarkundla"))), None)
+    raw_coverage = collections.Counter()
+    valid_coverage = collections.Counter()
     for item in records:
         try:
             if clean(item.get("state")).lower()!="gujarat": raise ValueError()
             date = parse_date(item["arrival_date"])
+            watched_id = watched_yard(item.get("market"))
+            if watched_id: raw_coverage[watched_id,date] += 1
             if date > today or (today-date).days>max_age: raise ValueError()
             crop, market, variety, grade = [clean(item.get(x)) for x in ("commodity","market","variety","grade")]
             if not crop or not market or not variety: raise ValueError()
@@ -110,6 +120,7 @@ def pages_from_records(records, today=None, max_age=7):
             if key in seen and seen[key][4] != val[4]:
                 raise RuntimeError(f"Conflicting source rows for {crop}, {market}, {variety}; inspect manually.")
             seen[key]=val
+            if watched_id: valid_coverage[watched_id,date] += 1
         except (ValueError, KeyError, InvalidOperation): invalid+=1
     if not seen: raise RuntimeError("No fresh valid price observations; do not publish.")
     # Retain the latest reported date per crop and yard, not one date statewide.
@@ -141,15 +152,20 @@ def pages_from_records(records, today=None, max_age=7):
         for row in rows: by_yard[market_key(row["market"])].append(row)
         rows=[yard[i] for i in range(max(map(len,by_yard.values()))) for yard in by_yard.values() if i<len(yard)]
         for row in rows: row.pop("original_crop")
-        count=(len(rows)+5)//6
+        count=(len(rows)+MAX_ROWS_PER_STORY-1)//MAX_ROWS_PER_STORY
         for i in range(count):
-            page=dict(name=name,crop=crop,rows=rows[i*6:i*6+6],date=day.isoformat(),part=i+1,pages=count,historical=day<today,sourceLabel="સ્રોત: AGMARKNET · data.gov.in (ભારત સરકાર)")
+            page=dict(name=name,crop=crop,rows=rows[i*MAX_ROWS_PER_STORY:(i+1)*MAX_ROWS_PER_STORY],date=day.isoformat(),part=i+1,pages=count,historical=day<today,sourceLabel="સ્રોત: AGMARKNET · data.gov.in (ભારત સરકાર)")
             page["filename"]=f"{slug}-{hashlib.sha256(crop_key.encode()).hexdigest()[:6]}-{day}-p{i+1:03}"
             pages.append(page)
     for name,expected in YARD_PRIORITY.items():
         found={market_key(r["market"]) for p in pages if p["name"]==name and p["date"]==today.isoformat() for r in p["rows"]}
         missing=[yard for yard in expected if yard not in found]
         if missing: print(f"Today's {name} reporting coverage: {', '.join(missing)} not returned by source; no invented prices.")
+    for yard in watched:
+        raw = raw_coverage[yard,today]
+        valid = valid_coverage[yard,today]
+        rendered = sum(watched_yard(r["market"]) == yard for p in pages if p["date"] == today.isoformat() for r in p["rows"])
+        print(f"Yard audit {yard}: today source={raw}, valid={valid}, prepared={rendered}; missing data does not establish zero sales.")
     dates=sorted({p["date"] for p in pages})
     print(f"Reporting dates {', '.join(dates)}, {len({p['crop'].casefold() for p in pages})} crops, {sum(len(p['rows']) for p in pages)} observations, {len(pages)} Story pages, {invalid} rejected rows.")
     return pages
@@ -165,15 +181,17 @@ def build(pages,out, fixture=False):
     manifest.write_text(json.dumps({"fixture":fixture,"pages":pages},ensure_ascii=False,indent=2))
     inputs=out/"render-input.json";inputs.write_text(json.dumps(pages,ensure_ascii=False))
     subprocess.run(["node",str(ROOT/"render.js"),str(inputs),str(svg)],check=True)
-    for p in pages:
-        fname=p["filename"]
+    generated=sorted(svg.glob("*.svg"))
+    if not generated: raise RuntimeError("No Gujarati-verified Story images; review missing source names.")
+    for story in generated:
+        fname=story.stem
         png=svg/(fname+".png")
         subprocess.run(["inkscape",str(svg/(fname+".svg")),"--export-filename="+str(png)],check=True,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
         with Image.open(png) as im:
             if im.size!=(1080,1920):raise RuntimeError("Story dimensions wrong.")
             im.convert("RGB").save(out/(fname+".jpg"),quality=92,optimize=True)
         png.unlink()
-    print(f"Rendered {len(pages)} 1080x1920 JPEG images to {out}.")
+    print(f"Rendered {len(generated)} 1080x1920 JPEG images to {out}.")
 
 if __name__=="__main__":
     ap=argparse.ArgumentParser();ap.add_argument("--out",type=Path,default=ROOT/"output");ap.add_argument("--fixture",action="store_true");ap.add_argument("--max-age",type=int,default=7);ap.add_argument("--fixture-count",type=int,default=0)
