@@ -85,6 +85,10 @@ Object.assign(exactVarieties,{
  'a-1, green':'એ-1 લીલા','non-faq':'સામાન્ય ગુણવત્તાના ધોરણ સિવાય','non faq':'સામાન્ય ગુણવત્તાના ધોરણ સિવાય',
  'standard':'પ્રમાણભૂત ગુણવત્તા'
 });
+// Additional official source labels received in the afternoon run.
+Object.assign(marketAliases,{'taleja':'તળાજા','ahwa-dang':'આહવા (ડાંગ)','ahwa':'આહવા'});
+Object.assign(cropAliases,{'barley(jau)':'જવ','paddy(fine/superfine/grade a)':'બારીક ડાંગર','rajgir':'રાજગરો','tender coconut':'લીલું નાળિયેર'});
+Object.assign(exactVarieties,{'h.y.4 (unginned)':'એચ.વાય.-4 (બીજ સહિત)','white (whole)':'સફેદ આખા','caster':'એરંડા','white (safed)':'સફેદ','pomogranate':'દાડમ','mousambi':'મોસંબી','paddy fine':'બારીક ડાંગર','rajgir':'રાજગરો','kalyan':'કલ્યાણ'});
 // Normalize Latin punctuation and source spelling variants. Unknown identities are held back.
 const aliasKey=s=>norm(s).replace(/[^a-z0-9]+/g,'');
 const marketByAlias=Object.fromEntries(Object.entries(marketAliases).map(([k,v])=>[aliasKey(k),v]));
@@ -136,7 +140,7 @@ fs.writeFileSync(path.join(outputDir,'review-required.json'),JSON.stringify(pend
 console.log('Gujarati review: '+pending.length+' unmapped entries held back; '+verifiedPages.length+' verified Story pages.');
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 const txt=(x,y,s,size,fill,weight='normal',anchor='start',font='Noto Sans Gujarati')=>`<text x="${x}" y="${y}" font-family="${font}" font-size="${size}" font-weight="${weight}" text-anchor="${anchor}" fill="${fill}">${esc(s)}</text>`;
-const cropTitles={'મગફળીનું બિયારણ':'મગફળીના બિયારણના','મિલેટ્સ (શ્રી અન્ન)':'મિલેટ્સ (શ્રી અન્ન)ના','લીલી તુવેરની શીંગો':'લીલી તુવેરની શીંગોના','વટાણાની શીંગો':'વટાણાની શીંગોના','સરગવાની શીંગ':'સરગવાની શીંગના','કોળું':'કોળાના','જીરું':'જીરાના','ઘઉં':'ઘઉંના','ટામેટાં':'ટામેટાંના','બટાકા':'બટાકાના','એરંડા':'એરંડાના','ધાણા':'ધાણાના'};
+const cropTitles={'રાજગરો':'રાજગરાના','લીલું નાળિયેર':'લીલા નાળિયેરના','મગફળીનું બિયારણ':'મગફળીના બિયારણના','મિલેટ્સ (શ્રી અન્ન)':'મિલેટ્સ (શ્રી અન્ન)ના','લીલી તુવેરની શીંગો':'લીલી તુવેરની શીંગોના','વટાણાની શીંગો':'વટાણાની શીંગોના','સરગવાની શીંગ':'સરગવાની શીંગના','કોળું':'કોળાના','જીરું':'જીરાના','ઘઉં':'ઘઉંના','ટામેટાં':'ટામેટાંના','બટાકા':'બટાકાના','એરંડા':'એરંડાના','ધાણા':'ધાણાના'};
 for(const c of verifiedPages){
  const rows=c.rows;if(!rows.length||rows.length>12)throw Error('Invalid page size');
  const dense=rows.length>6;
