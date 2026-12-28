@@ -89,6 +89,10 @@ Object.assign(exactVarieties,{
 Object.assign(marketAliases,{'taleja':'તળાજા','ahwa-dang':'આહવા (ડાંગ)','ahwa':'આહવા'});
 Object.assign(cropAliases,{'barley(jau)':'જવ','paddy(fine/superfine/grade a)':'બારીક ડાંગર','rajgir':'રાજગરો','tender coconut':'લીલું નાળિયેર'});
 Object.assign(exactVarieties,{'h.y.4 (unginned)':'એચ.વાય.-4 (બીજ સહિત)','white (whole)':'સફેદ આખા','caster':'એરંડા','white (safed)':'સફેદ','pomogranate':'દાડમ','mousambi':'મોસંબી','paddy fine':'બારીક ડાંગર','rajgir':'રાજગરો','kalyan':'કલ્યાણ'});
+// Reviewed aliases first received in the later afternoon feed.
+Object.assign(marketAliases,{'dhragradhra':'ધ્રાંગધ્રા','kalawad':'કાલાવડ','lakhtar':'લખતર','thara(shihori)':'થરા (શિહોરી)','khambhat(grain market)':'ખંભાત (અનાજ યાર્ડ)','dasada patadi':'દસાડા (પાટડી)','tharad(rah)':'થરાદ (રાહ)','vijapur(gojjariya)':'વિજાપુર (ગોઝારિયા)','vijapur(kukarvada)':'વિજાપુર (કુકરવાડા)','tarapur':'તારાપુર','ahmedabad(chimanbhai patal market vasana)':'અમદાવાદ (ચીમનભાઈ પટેલ માર્કેટ, વાસણા)','kalol(veg,market,kalol)':'કલોલ શાક યાર્ડ','vijapur(vegetable)':'વિજાપુર શાક યાર્ડ'});
+Object.assign(cropAliases,{'cotton seed':'કપાસિયા','groundnut(split)':'મગફળીના ફાડિયા','kabuli chana(chickpeas-white)':'કાબુલી ચણા','kulthi(horse gram)':'કળથી','long melon(kakri)':'લાંબી કાકડી','soanf':'વરિયાળી'});
+Object.assign(exactVarieties,{'grade range-1':'ગ્રેડ શ્રેણી-1','sonalika':'સોનાલિકા','tur/arhar-organic':'સજીવ તુવેર','chips':'ચિપ્સ જાત','jalander':'જલંધર','amruthapani':'અમૃતપાણી','horse gram (whole)':'આખી કળથી','long melon (kakri)':'લાંબી કાકડી','darjeeling':'દાર્જિલિંગ','water melon':'તરબૂચ'});
 // Normalize Latin punctuation and source spelling variants. Unknown identities are held back.
 const aliasKey=s=>norm(s).replace(/[^a-z0-9]+/g,'');
 const marketByAlias=Object.fromEntries(Object.entries(marketAliases).map(([k,v])=>[aliasKey(k),v]));
