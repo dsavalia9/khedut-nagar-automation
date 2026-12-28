@@ -32,7 +32,7 @@ class PipelineTest(unittest.TestCase):
         markets = ["Amreli", "Savar Kundla", "Rajkot", "Gondal", "Jasdan", "Junagadh", "Jamjodhpur", "Deesa", "Babra", "Morbi", "Veraval", "Wankaner", "Botad"]
         records = [row(commodity="Groundnut", market=m, arrival_date="28/12/2026") for m in markets]
         ps = pages_from_records(records,today=dt.date(2026,12,28))
-        self.assertEqual([len(p["rows"]) for p in ps], [12,1])
+        self.assertEqual([len(p["rows"]) for p in ps], [13])
         self.assertEqual({r["market"] for p in ps for r in p["rows"]},set(markets))
         self.assertTrue(all(p["date"] == "2026-12-28" for p in ps))
         root=Path(__file__).resolve().parents[1]
@@ -43,6 +43,27 @@ class PipelineTest(unittest.TestCase):
             labels=[t.text for f in (path/"svg").glob("*.svg") for t in ET.parse(f).iter("{http://www.w3.org/2000/svg}text")]
             self.assertIn("અમરેલી",labels)
             self.assertIn("સાવરકુંડલા",labels)
+            self.assertEqual(len(list((path/"svg").glob("*.svg"))), 1)
+    def test_15_rows_fit_and_16_split(self):
+        markets = ["Rajkot", "Deesa", "Chotila", "Dahod", "Dhanera", "Kalol", "Mehsana(Jornang)", "Palanpur", "Siddhpur", "Taleja", "Vadgam", "Visnagar", "Bagasara", "Amreli", "Savar Kundla", "Gondal"]
+        records = [row(commodity="Bajra(Pearl Millet/Cumbu)",market=m,arrival_date="28/12/2026") for m in markets]
+        root=Path(__file__).resolve().parents[1]
+        for size, expected in [(13,1),(15,1),(16,2)]:
+            pages=pages_from_records(records[:size],today=dt.date(2026,12,28))
+            self.assertEqual(len(pages),expected)
+            with tempfile.TemporaryDirectory() as tmp:
+                p=Path(tmp); (p/"input.json").write_text(json.dumps(pages,ensure_ascii=False))
+                subprocess.run(["node",str(root/"render.js"),str(p/"input.json"),str(p/"svg")],check=True)
+                files=list((p/"svg").glob("*.svg"))
+                self.assertEqual(len(files),expected)
+                self.assertEqual(json.loads((p/"svg/review-required.json").read_text()),[])
+                for file in files:
+                    svg=ET.parse(file)
+                    text_nodes=list(svg.iter("{http://www.w3.org/2000/svg}text"))
+                    self.assertLessEqual(max(int(t.get("y")) for t in text_nodes), 1800)
+                if size==15:
+                    labels=[t.text for t in ET.parse(files[0]).iter("{http://www.w3.org/2000/svg}text")]
+                    for m in ["બગસરા","અમરેલી","સાવરકુંડલા"]: self.assertIn(m,labels)
     def test_major_yards_latest_per_market(self):
         rs=[row(commodity="Groundnut",market="Rajkot APMC",arrival_date="25/12/2026"),
             row(commodity="Groundnut",market="Rajkot",arrival_date="27/12/2026"),
@@ -83,16 +104,16 @@ class PipelineTest(unittest.TestCase):
           "Modasa(Tintoi) APMC":"મોડાસા (ટીંટોઈ)", "Modasar APMC":"મોડાસર",
           "Pardi(Motavagachiya) APMC":"પારડી (મોટા વાગાછિયા)", "Pardi(Ugvada) APMC":"પારડી (ઉગવાડા)", "Pardi(Vapi) APMC":"પારડી (વાપી)",
           "Songadh(Badarpada) APMC":"સોનગઢ (બાદરપાડા)", "Songadh(Umrada) APMC":"સોનગઢ (ઉમરદા)",
-          "Talalagir APMC":"તાલાળા (ગીર)", "Unava APMC":"ઊનાવા", "Vadhvan APMC":"વઢવાણ", "Varahi APMC":"વારાહી"
+          "Talalagir APMC":"તાલાળા (ગીર)", "Unava APMC":"ઊનાવા", "Vadhvan APMC":"વઢવાણ", "Varahi APMC":"વારાહી", "Taleja APMC":"તળાજા", "Ahwa-Dang APMC":"આહવા (ડાંગ)"
         }
         crops = ["Cowpea(Veg)", "Elephant Yam(Suran)/Amorphophallus", "Gram Raw(Chholia)", "Ground Nut Seed",
           "Indian Beans(Seam)", "Little gourd(Kundru)", "Mango(Raw-Ripe)", "Millets", "Onion Green", "Pea Pod/Pea Cod/हरी मटर",
-          "Pegeon Pea(Arhar Fali)", "Rat Tail Radish(Mogari)", "Sponge gourd", "Surat Beans(Papadi)", "Turmeric(raw)", "Yam(Ratalu)"]
+          "Pegeon Pea(Arhar Fali)", "Rat Tail Radish(Mogari)", "Sponge gourd", "Surat Beans(Papadi)", "Turmeric(raw)", "Yam(Ratalu)", "Barley(Jau)", "Paddy(Fine/Superfine/Grade A)", "Rajgir", "Tender Coconut"]
         varieties = ["777 New Ind","Balli/Habbu","CO-2 (Unginned)","Cotton (Unginned)","Cowpea (Veg)","Drumstick","Elephant Yam (Suran)",
           "Grade Range-3","Gram Raw(Chholia)","Ground Nut Seed","Guaar","H.B (Unginned)","Hybrid Red (Cattle Feed)",
           "Little gourd (Kundru)","Medium Fine","Methi","Milbar","Millets","Narma BT Cotton","Nasik","Onion Green",
           "Peas cod","Pigeon Pea (Arhar Fali)","Rajkot T-9","Seed","Sesame","Shanker 6 (B) 30mm FIne","Spinach",
-          "Sponge gourd","Surat Beans (Papadi)","Yam (Ratalu)"]
+          "Sponge gourd","Surat Beans (Papadi)","Yam (Ratalu)","H.Y.4 (Unginned)","White (whole)","Caster","White (SAFED)","Pomogranate","Mousambi","Paddy fine","Rajgir","Kalyan"]
         records=[row(market=m) for m in markets]+[row(commodity=c,variety="Other") for c in crops]+[row(variety=v) for v in varieties]
         pages=pages_from_records(records,today=dt.date(2026,12,25))
         root=Path(__file__).resolve().parents[1]
