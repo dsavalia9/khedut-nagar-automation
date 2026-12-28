@@ -48,7 +48,7 @@ class PipelineTest(unittest.TestCase):
         markets = ["Rajkot", "Deesa", "Chotila", "Dahod", "Dhanera", "Kalol", "Mehsana(Jornang)", "Palanpur", "Siddhpur", "Taleja", "Vadgam", "Visnagar", "Bagasara", "Amreli", "Savar Kundla", "Gondal"]
         records = [row(commodity="Bajra(Pearl Millet/Cumbu)",market=m,arrival_date="28/12/2026") for m in markets]
         root=Path(__file__).resolve().parents[1]
-        for size, expected in [(13,1),(15,1),(16,2)]:
+        for size, expected in [(6,1),(7,1),(12,1),(13,1),(15,1),(16,2)]:
             pages=pages_from_records(records[:size],today=dt.date(2026,12,28))
             self.assertEqual(len(pages),expected)
             with tempfile.TemporaryDirectory() as tmp:
@@ -61,6 +61,13 @@ class PipelineTest(unittest.TestCase):
                     svg=ET.parse(file)
                     text_nodes=list(svg.iter("{http://www.w3.org/2000/svg}text"))
                     self.assertLessEqual(max(int(t.get("y")) for t in text_nodes), 1800)
+                    title = next(t for t in text_nodes if t.get("x")=="68" and t.text.endswith("બજારભાવ"))
+                    logo = next(c for c in svg.iter("{http://www.w3.org/2000/svg}circle") if c.get("fill")=="#EBC66A")
+                    title_top=int(title.get("y"))-int(title.get("font-size"))
+                    logo_bottom=int(logo.get("cy"))+int(logo.get("r"))
+                    self.assertGreaterEqual(title_top-logo_bottom, 25)
+                    handle=next(t for t in text_nodes if t.text=="@khedut_nagar")
+                    self.assertGreaterEqual(title_top-int(handle.get("y")), 20)
                 if size==15:
                     labels=[t.text for t in ET.parse(files[0]).iter("{http://www.w3.org/2000/svg}text")]
                     for m in ["બગસરા","અમરેલી","સાવરકુંડલા"]: self.assertIn(m,labels)
