@@ -145,7 +145,9 @@ const cropTitles={'રાજગરો':'રાજગરાના','લીલુ�
 for(const c of verifiedPages){
  const rows=c.rows;if(!rows.length||rows.length>MAX_ROWS_PER_STORY)throw Error('Invalid page size');
  const dense=rows.length>6, compact=rows.length>12;
- const logoY=compact?200:dense?235:302;
+ // Keep the full logo, brand name and handle above the tallest Gujarati title glyph.
+ const logoY=compact?163:dense?198:302;
+ const brandY=logoY-(dense?5:6), handleY=logoY+(dense?34:44);
  const tableY=compact?390:dense?430:576, headerH=dense?70:90, rowH=compact?Math.min(90,Math.floor(1125/rows.length)):dense?Math.min(108,Math.floor(1020/rows.length)):115;
  const height=headerH+rows.length*rowH, bottom=tableY+height, noteY=bottom+(compact?34:dense?38:59);
  const name=c.displayName; const title=(cropTitles[name]||name+'ના')+' બજારભાવ'; const tt=title.length>28?53:title.length>23?62:73;
@@ -154,8 +156,8 @@ for(const c of verifiedPages){
 <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1C5337"/><stop offset="1" stop-color="#0A2A21"/></linearGradient><clipPath id="logo"><circle cx="144" cy="${logoY}" r="${dense?56:72}"/></clipPath><clipPath id="table"><rect x="68" y="${tableY}" width="944" height="${height}" rx="28"/></clipPath></defs>
 <rect width="1080" height="1920" fill="url(#bg)"/><circle cx="1120" cy="90" r="400" fill="none" stroke="#92A76B" opacity=".20" stroke-width="2"/><circle cx="1120" cy="90" r="450" fill="none" stroke="#92A76B" opacity=".13" stroke-width="2"/><circle cx="1120" cy="90" r="500" fill="none" stroke="#92A76B" opacity=".08" stroke-width="2"/>
 <circle cx="144" cy="${logoY}" r="${dense?60:76}" fill="#EBC66A"/><image x="${dense?88:72}" y="${logoY-(dense?56:72)}" width="${dense?112:144}" height="${dense?112:144}" xlink:href="data:image/png;base64,${logo}" clip-path="url(#logo)"/>
-${txt(dense?226:246,compact?195:dense?230:296,'ખેડૂતનગર',49,'#FFF4D9','bold')}${txt(dense?228:248,compact?234:dense?269:346,'@khedut_nagar',30,'#CDDDBF','normal','start','Noto Sans')}
-${txt(68,compact?309:dense?349:485,title,dense?Math.min(tt,58):tt,'#FFF4D9','bold')}${pageLabel?txt(1010,compact?260:dense?300:411,pageLabel,26,'#EBC66A','bold','end'):''}
+${txt(dense?226:246,brandY,'ખેડૂતનગર',49,'#FFF4D9','bold')}${txt(dense?228:248,handleY,'@khedut_nagar',30,'#CDDDBF','normal','start','Noto Sans')}
+${txt(68,compact?309:dense?349:485,title,dense?Math.min(tt,58):tt,'#FFF4D9','bold')}${pageLabel?txt(1010,handleY,pageLabel,26,'#EBC66A','bold','end'):''}
 ${txt(70,compact?361:dense?401:539,'પ્રતિ 20 કિલો (1 મણ)',35,'#D4E3C9')}<rect x="714" y="${compact?318:dense?358:496}" width="298" height="56" fill="#EBC66A" rx="10"/>${txt(863,compact?355:dense?395:533,dateLabel,29,'#153C28','bold','middle')}
 <g clip-path="url(#table)"><rect x="68" y="${tableY}" width="944" height="${height}" fill="#FFFAEF"/><rect x="68" y="${tableY}" width="944" height="${headerH}" fill="#D9E6CC"/>
 ${txt(97,tableY+(dense?46:56),'માર્કેટ યાર્ડ / જાત',28,'#203B2B','bold')}${txt(488,tableY+(dense?46:56),'નીચો',30,'#203B2B','bold','middle')}${txt(678,tableY+(dense?46:56),'ઊંચો',30,'#203B2B','bold','middle')}${txt(884,tableY+(dense?46:56),'પ્રચલિત',30,'#203B2B','bold','middle')}
