@@ -126,13 +126,14 @@ for(const c of crops){
   groups.get(key).rows.push({...row,displayMarket:market,displayVariety:variety});
  }
 }
+const MAX_ROWS_PER_STORY=15;
 const verifiedPages=[];
 for(const c of groups.values()){
- const count=Math.ceil(c.rows.length/12);
+ const count=Math.ceil(c.rows.length/MAX_ROWS_PER_STORY);
  for(let i=0;i<count;i++){
   const stem=c.filename.replace(/-p[0-9]+$/,'');
   const filename=/-p[0-9]+$/.test(c.filename)?stem+'-p'+String(i+1).padStart(3,'0'):c.filename;
-  verifiedPages.push({...c,filename,part:i+1,pages:count,rows:c.rows.slice(i*12,(i+1)*12)});
+  verifiedPages.push({...c,filename,part:i+1,pages:count,rows:c.rows.slice(i*MAX_ROWS_PER_STORY,(i+1)*MAX_ROWS_PER_STORY)});
  }
 }
 for(const entry of pending)console.warn('Gujarati review required; not rendered:',JSON.stringify(entry));
@@ -142,19 +143,20 @@ const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'
 const txt=(x,y,s,size,fill,weight='normal',anchor='start',font='Noto Sans Gujarati')=>`<text x="${x}" y="${y}" font-family="${font}" font-size="${size}" font-weight="${weight}" text-anchor="${anchor}" fill="${fill}">${esc(s)}</text>`;
 const cropTitles={'રાજગરો':'રાજગરાના','લીલું નાળિયેર':'લીલા નાળિયેરના','મગફળીનું બિયારણ':'મગફળીના બિયારણના','મિલેટ્સ (શ્રી અન્ન)':'મિલેટ્સ (શ્રી અન્ન)ના','લીલી તુવેરની શીંગો':'લીલી તુવેરની શીંગોના','વટાણાની શીંગો':'વટાણાની શીંગોના','સરગવાની શીંગ':'સરગવાની શીંગના','કોળું':'કોળાના','જીરું':'જીરાના','ઘઉં':'ઘઉંના','ટામેટાં':'ટામેટાંના','બટાકા':'બટાકાના','એરંડા':'એરંડાના','ધાણા':'ધાણાના'};
 for(const c of verifiedPages){
- const rows=c.rows;if(!rows.length||rows.length>12)throw Error('Invalid page size');
- const dense=rows.length>6;
- const tableY=dense?430:576, headerH=dense?70:90, rowH=dense?Math.min(108,Math.floor(1020/rows.length)):115;
- const height=headerH+rows.length*rowH, bottom=tableY+height, noteY=bottom+(dense?38:59);
+ const rows=c.rows;if(!rows.length||rows.length>MAX_ROWS_PER_STORY)throw Error('Invalid page size');
+ const dense=rows.length>6, compact=rows.length>12;
+ const logoY=compact?200:dense?235:302;
+ const tableY=compact?390:dense?430:576, headerH=dense?70:90, rowH=compact?Math.min(90,Math.floor(1125/rows.length)):dense?Math.min(108,Math.floor(1020/rows.length)):115;
+ const height=headerH+rows.length*rowH, bottom=tableY+height, noteY=bottom+(compact?34:dense?38:59);
  const name=c.displayName; const title=(cropTitles[name]||name+'ના')+' બજારભાવ'; const tt=title.length>28?53:title.length>23?62:73;
  const dateWords=['જાન્યુઆરી','ફેબ્રુઆરી','માર્ચ','એપ્રિલ','મે','જૂન','જુલાઈ','ઑગસ્ટ','સપ્ટેમ્બર','ઑક્ટોબર','નવેમ્બર','ડિસેમ્બર']; const [yyyy,mm,dd]=c.date.split('-');const dateLabel=`${Number(dd)} ${dateWords[Number(mm)-1]} ${yyyy}`;const pageLabel=[c.historical?'છેલ્લે ઉપલબ્ધ ભાવ':'',c.pages>1?`ભાગ ${c.part}/${c.pages}`:''].filter(Boolean).join(' · ');
  const s=`<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1080" height="1920" viewBox="0 0 1080 1920">
-<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1C5337"/><stop offset="1" stop-color="#0A2A21"/></linearGradient><clipPath id="logo"><circle cx="144" cy="${dense?235:302}" r="${dense?56:72}"/></clipPath><clipPath id="table"><rect x="68" y="${tableY}" width="944" height="${height}" rx="28"/></clipPath></defs>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1C5337"/><stop offset="1" stop-color="#0A2A21"/></linearGradient><clipPath id="logo"><circle cx="144" cy="${logoY}" r="${dense?56:72}"/></clipPath><clipPath id="table"><rect x="68" y="${tableY}" width="944" height="${height}" rx="28"/></clipPath></defs>
 <rect width="1080" height="1920" fill="url(#bg)"/><circle cx="1120" cy="90" r="400" fill="none" stroke="#92A76B" opacity=".20" stroke-width="2"/><circle cx="1120" cy="90" r="450" fill="none" stroke="#92A76B" opacity=".13" stroke-width="2"/><circle cx="1120" cy="90" r="500" fill="none" stroke="#92A76B" opacity=".08" stroke-width="2"/>
-<circle cx="144" cy="${dense?235:302}" r="${dense?60:76}" fill="#EBC66A"/><image x="${dense?88:72}" y="${dense?179:230}" width="${dense?112:144}" height="${dense?112:144}" xlink:href="data:image/png;base64,${logo}" clip-path="url(#logo)"/>
-${txt(dense?226:246,dense?230:296,'ખેડૂતનગર',49,'#FFF4D9','bold')}${txt(dense?228:248,dense?269:346,'@khedut_nagar',30,'#CDDDBF','normal','start','Noto Sans')}
-${txt(68,dense?349:485,title,dense?Math.min(tt,58):tt,'#FFF4D9','bold')}${pageLabel?txt(1010,dense?300:411,pageLabel,26,'#EBC66A','bold','end'):''}
-${txt(70,dense?401:539,'પ્રતિ 20 કિલો (1 મણ)',35,'#D4E3C9')}<rect x="714" y="${dense?358:496}" width="298" height="56" fill="#EBC66A" rx="10"/>${txt(863,dense?395:533,dateLabel,29,'#153C28','bold','middle')}
+<circle cx="144" cy="${logoY}" r="${dense?60:76}" fill="#EBC66A"/><image x="${dense?88:72}" y="${logoY-(dense?56:72)}" width="${dense?112:144}" height="${dense?112:144}" xlink:href="data:image/png;base64,${logo}" clip-path="url(#logo)"/>
+${txt(dense?226:246,compact?195:dense?230:296,'ખેડૂતનગર',49,'#FFF4D9','bold')}${txt(dense?228:248,compact?234:dense?269:346,'@khedut_nagar',30,'#CDDDBF','normal','start','Noto Sans')}
+${txt(68,compact?309:dense?349:485,title,dense?Math.min(tt,58):tt,'#FFF4D9','bold')}${pageLabel?txt(1010,compact?260:dense?300:411,pageLabel,26,'#EBC66A','bold','end'):''}
+${txt(70,compact?361:dense?401:539,'પ્રતિ 20 કિલો (1 મણ)',35,'#D4E3C9')}<rect x="714" y="${compact?318:dense?358:496}" width="298" height="56" fill="#EBC66A" rx="10"/>${txt(863,compact?355:dense?395:533,dateLabel,29,'#153C28','bold','middle')}
 <g clip-path="url(#table)"><rect x="68" y="${tableY}" width="944" height="${height}" fill="#FFFAEF"/><rect x="68" y="${tableY}" width="944" height="${headerH}" fill="#D9E6CC"/>
 ${txt(97,tableY+(dense?46:56),'માર્કેટ યાર્ડ / જાત',28,'#203B2B','bold')}${txt(488,tableY+(dense?46:56),'નીચો',30,'#203B2B','bold','middle')}${txt(678,tableY+(dense?46:56),'ઊંચો',30,'#203B2B','bold','middle')}${txt(884,tableY+(dense?46:56),'પ્રચલિત',30,'#203B2B','bold','middle')}
 ${rows.map((r,i)=>{const y=tableY+headerH+i*rowH;const mk=r.displayMarket;const size=mk.length>=30?20:mk.length>=22?24:mk.length>=18?28:mk.length>=14?32:37;const variety=r.displayVariety;const vs=variety.length>32?16:variety.length>25?19:24;return `<rect x="68" y="${y}" width="944" height="${rowH}" fill="${i%2?'#F6F4E7':'#FFFAEF'}"/><rect x="778" y="${y+(dense?13:22)}" width="213" height="${dense?rowH-26:71}" rx="12" fill="#E4EED8"/>${`<svg x="96" y="${y+(dense?3:12)}" width="345" height="${dense?40:49}" viewBox="0 0 345 49">${txt(1,36,mk,dense?Math.min(size,34):size,'#203B2B','bold')}</svg>`}${`<svg x="96" y="${y+(dense?40:58)}" width="345" height="${dense?32:40}" viewBox="0 0 345 40">${txt(1,28,variety,dense?Math.min(vs,23):vs,'#637D65')}</svg>`}${txt(488,y+Math.round(rowH*.61),'₹'+r.minimum,32,'#344B3C','bold','middle','Noto Sans')}${txt(678,y+Math.round(rowH*.61),'₹'+r.maximum,32,'#344B3C','bold','middle','Noto Sans')}${txt(884,y+Math.round(rowH*.61),'₹'+r.modal,r.modal.length>6?30:34,'#13562C','bold','middle','Noto Sans')}<line x1="96" y1="${y+rowH-1}" x2="987" y2="${y+rowH-1}" stroke="#DDE1D1" stroke-width="1"/>`}).join('')}

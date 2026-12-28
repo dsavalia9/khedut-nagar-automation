@@ -91,17 +91,18 @@ YARD_PRIORITY = {
 }
 DEFAULT_YARDS = ["rajkot","gondal","amreli","jamnagar","junagadh","deesa","unjha"]
 
-MAX_ROWS_PER_STORY = 12
+MAX_ROWS_PER_STORY = 15
 
 def pages_from_records(records, today=None, max_age=7):
     today = today or dt.datetime.now(ZoneInfo("Asia/Kolkata")).date()
     seen = {}
     invalid = 0
-    watched = ("amreli", "savarkundla")
+    watched = ("amreli", "savarkundla", "bagasara")
     def watched_yard(market):
         k = market_key(clean(market))
-        return next((yard for yard in watched if k.startswith(yard) or (yard == "savarkundla" and k.startswith("sawarkundla"))), None)
+        return next((yard for yard in watched if k.startswith(yard) or (yard == "savarkundla" and k.startswith("sawarkundla")) or (yard == "bagasara" and k.startswith("bagasra"))), None)
     raw_coverage = collections.Counter()
+    district_markets = collections.Counter()
     valid_coverage = collections.Counter()
     for item in records:
         try:
@@ -109,6 +110,8 @@ def pages_from_records(records, today=None, max_age=7):
             date = parse_date(item["arrival_date"])
             watched_id = watched_yard(item.get("market"))
             if watched_id: raw_coverage[watched_id,date] += 1
+            if date == today and clean(item.get("district")).casefold().startswith("amreli"):
+                district_markets[clean(item.get("market"))] += 1
             if date > today or (today-date).days>max_age: raise ValueError()
             crop, market, variety, grade = [clean(item.get(x)) for x in ("commodity","market","variety","grade")]
             if not crop or not market or not variety: raise ValueError()
@@ -166,6 +169,7 @@ def pages_from_records(records, today=None, max_age=7):
         valid = valid_coverage[yard,today]
         rendered = sum(watched_yard(r["market"]) == yard for p in pages if p["date"] == today.isoformat() for r in p["rows"])
         print(f"Yard audit {yard}: today source={raw}, valid={valid}, prepared={rendered}; missing data does not establish zero sales.")
+    print("Amreli district official source market names today: " + (", ".join(f"{market} ({n})" for market,n in sorted(district_markets.items())) or "none returned"))
     dates=sorted({p["date"] for p in pages})
     print(f"Reporting dates {', '.join(dates)}, {len({p['crop'].casefold() for p in pages})} crops, {sum(len(p['rows']) for p in pages)} observations, {len(pages)} Story pages, {invalid} rejected rows.")
     return pages
