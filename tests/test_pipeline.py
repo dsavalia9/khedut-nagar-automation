@@ -57,6 +57,50 @@ class PipelineTest(unittest.TestCase):
                 self.assertIn(label,text)
             for label in ["Amirgadh","Hybrid","FAQ","Unknownyard","Mystery","Apple"]:
                 self.assertNotIn(label,text)
+    def test_reviewed_gujarati_labels(self):
+        cases=[
+            ("Guar","Guar","ગવારના બજારભાવ","ગવાર · સ્થાનિક"),
+            ("Moath Dal","Moath (W)","મઠની દાળના બજારભાવ","આખા મઠ · સ્થાનિક"),
+            ("Seetapal","Seethaphal","સીતાફળના બજારભાવ","સીતાફળ · સ્થાનિક"),
+            ("Banana","Banana - Ripe","કેળાંના બજારભાવ","પાકાં કેળાં · સ્થાનિક"),
+            ("Ber(Zizyphus/Borehannu)","Ber(Zizyphus)","બોરના બજારભાવ","બોર · સ્થાનિક"),
+            ("Bhindi(Ladies Finger)","Bhindi","ભીંડાના બજારભાવ","ભીંડા · સ્થાનિક"),
+            ("Bitter Gourd","Bitter Gourd","કારેલાંના બજારભાવ","કારેલાં · સ્થાનિક"),
+            ("Bottle Gourd","Bottle Gourd","દૂધીના બજારભાવ","દૂધી · સ્થાનિક"),
+            ("Brinjal","Brinjal","રીંગણના બજારભાવ","રીંગણ · સ્થાનિક"),
+            ("Cabbage","Cabbage","કોબીજના બજારભાવ","કોબીજ · સ્થાનિક"),
+            ("Carrot","Carrot","ગાજરના બજારભાવ","ગાજર · સ્થાનિક"),
+            ("Cauliflower","Cauliflower","ફૂલકોબીના બજારભાવ","ફૂલકોબી · સ્થાનિક"),
+            ("Chikoos(Sapota)","Sapota","ચીકુના બજારભાવ","ચીકુ · સ્થાનિક"),
+            ("Coriander(Leaves)","Coriander","લીલા ધાણાના બજારભાવ","ધાણા · સ્થાનિક"),
+            ("Cucumbar(Kheera)","Cucumbar","કાકડીના બજારભાવ","કાકડી · સ્થાનિક"),
+            ("Ginger(Green)","Green Ginger","આદુના બજારભાવ","લીલું આદુ · સ્થાનિક"),
+            ("Green Chilli","Green Chilly","લીલાં મરચાંના બજારભાવ","લીલાં મરચાં · સ્થાનિક"),
+            ("Guava","Guava","જામફળના બજારભાવ","જામફળ · સ્થાનિક"),
+            ("Lemon","Lemon","લીંબુના બજારભાવ","લીંબુ · સ્થાનિક"),
+            ("Orange","Orange","સંતરાંના બજારભાવ","સંતરાં · સ્થાનિક"),
+            ("Pomegranate","Pomegranate","દાડમના બજારભાવ","દાડમ · સ્થાનિક"),
+            ("Pumpkin","Pumpkin","કોળાના બજારભાવ","કોળું · સ્થાનિક"),
+            ("Raddish","Radish","મૂળાના બજારભાવ","મૂળા · સ્થાનિક"),
+            ("Sweet Potato","Sweet Potato","શક્કરિયાંના બજારભાવ","શક્કરિયાં · સ્થાનિક"),
+            ("Wheat","147 Average","ઘઉંના બજારભાવ","147 – સરેરાશ · સ્થાનિક"),
+            ("Tomato","Local","ટામેટાંના બજારભાવ","સ્થાનિક")
+        ]
+        records=[row(commodity=c,market="Damnagar",variety=v,grade="Local") for c,v,_,_ in cases]
+        ps=pages_from_records(records,today=dt.date(2026,12,27))
+        expected={c:(title,variety) for c,_,title,variety in cases}
+        root=Path(__file__).resolve().parents[1]
+        with tempfile.TemporaryDirectory() as tmp:
+            p=Path(tmp)
+            (p/"input.json").write_text(json.dumps(ps,ensure_ascii=False))
+            subprocess.run(["node",str(root/"render.js"),str(p/"input.json"),str(p/"svg")],check=True)
+            for page in ps:
+                svg=p/"svg"/(page["filename"]+".svg")
+                labels=[t.text for t in ET.parse(svg).iter("{http://www.w3.org/2000/svg}text")]
+                title,variety=expected[page["crop"]]
+                for label in (title,variety,"દામનગર","દર્શાવેલા ભાવ સંબંધિત માર્કેટ યાર્ડના છે."):
+                    self.assertIn(label,labels)
+                self.assertNotIn("સ્થાનિક · સ્થાનિક",labels)
     def test_conflict(self):
         with self.assertRaises(RuntimeError):pages_from_records([row(),row(modal_price="3100")],today=dt.date(2026,12,27))
     def test_empty(self):
